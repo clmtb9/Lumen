@@ -29,10 +29,24 @@ npm run pipeline:run       # Collecter/recouper pipeline/inbox/ et générer pub
 npm run pipeline:test      # Tests unitaires Python du pipeline
 ```
 
+## Déploiement GitHub Pages
+
+La PWA est déployée automatiquement via [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) sur :
+
+- **https://clmtb9.github.io/Lumen/**
+
+Pour tester localement le build sous le même sous-chemin :
+
+```bash
+VITE_BASE_PATH=/Lumen/ npm run build
+VITE_BASE_PATH=/Lumen/ npm run preview
+```
+
 ## Arborescence
 
 - [AGENT.md](AGENT.md) — Directives éditoriales, produit et techniques.
 - [cahier_des_charges_lumen.md](cahier_des_charges_lumen.md) — Cahier des charges fonctionnel consolidé.
+- [state.md](state.md) — Rapport d'état courant du projet et du déploiement.
 - [docs/contrat_surlignages.md](docs/contrat_surlignages.md) — Contrat normatif des 3 surlignages automatiques et des états vides.
 - [docs/modele_donnees.md](docs/modele_donnees.md) — Modèle conceptuel des données v1, arbitrages V1 validés et contrat d'export.
 - [docs/pipeline_collecte.md](docs/pipeline_collecte.md) — Pipeline local de collecte, recoupement anti faux recoupement et fusion non destructive.

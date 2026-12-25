@@ -44,7 +44,7 @@ export function Navigation({
       <aside className="sidebar" aria-label="Navigation principale">
         <div className="brand">
           <img
-            src="/icons/lumen-icon.svg"
+            src={`${import.meta.env.BASE_URL}icons/lumen-icon.svg`}
             alt=""
             className="brand-mark"
             width={30}
@@ -106,7 +106,7 @@ export function Navigation({
       <header className="mobile-topbar">
         <div className="brand" style={{ padding: 0 }}>
           <img
-            src="/icons/lumen-icon.svg"
+            src={`${import.meta.env.BASE_URL}icons/lumen-icon.svg`}
             alt=""
             className="brand-mark"
             width={26}

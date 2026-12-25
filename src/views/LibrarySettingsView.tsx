@@ -69,7 +69,9 @@ export function LibrarySettingsView({
     setIsApplyingFeed(true);
     setFeedFeedback(null);
     try {
-      const resp = await fetch("/feeds/pipeline_feed.json", { cache: "no-store" });
+      const resp = await fetch(`${import.meta.env.BASE_URL}feeds/pipeline_feed.json`, {
+        cache: "no-store",
+      });
       if (!resp.ok) {
         throw new Error(`HTTP ${resp.status}`);
       }
