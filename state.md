@@ -1,8 +1,8 @@
 # État du projet — Lumen (v1.1)
 
 **Date du rapport :** 2026-12-25 (UTC)  
-**Branche :** `main` (commit local v1.1 prêt à pousser sur `origin/main`)  
-**Dernier déploiement GitHub Pages en ligne :** https://clmtb9.github.io/Lumen/ (run [51833780406](https://github.com/clmtb9/Lumen/actions/runs/51833780406) sur `1388bc1` — un push déclenchera le déploiement v1.1)
+**Branche :** `main` (alignée sur `origin/main`)  
+**Dernier déploiement GitHub Pages en ligne :** https://clmtb9.github.io/Lumen/ — **v1.1 (`7934283`) déployée** (run [51851090403](https://github.com/clmtb9/Lumen/actions/runs/51851090403) : `build` 21 s, `deploy` 8 s)
 
 ---
 
@@ -41,7 +41,7 @@
 
 ## 3. Limites connues & prochaines pistes
 
-- **Déploiement v1.1** : la version en ligne sur GitHub Pages correspond encore à `1388bc1` (v1) tant que le commit v1.1 n'est pas poussé sur `origin/main`.
+- **Déploiement v1.1 :** en ligne sur https://clmtb9.github.io/Lumen/ (commit `7934283`, run [51851090403](https://github.com/clmtb9/Lumen/actions/runs/51851090403) réussi).
 - **Pipeline de veille réelle** : la recherche niveau 2 interroge déjà l'API publique CrossRef à la demande ; le pipeline périodique `pipeline/` fonctionne encore sur `pipeline/inbox/` (connecteurs RSS/CrossRef optionnels en CLI, `--offline` par défaut).
 - **Avertissement CI Node 20 (non bloquant)** : montée de version des actions GitHub v4/v5 à prévoir lors d'un prochain entretien.
 - **Évolutions v2+** : cartes mémoire / quiz (SRS) branchés sur les notes et lectures, liens transversaux (`CrossLink`) entre tiroirs.
