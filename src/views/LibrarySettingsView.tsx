@@ -7,10 +7,17 @@ import {
   type EditorialFeedPayload,
   type MergeSummary,
 } from "../domain/mergeEditorial";
-import type { DrawerKind, LumenBundle } from "../domain/types";
+import {
+  FOCUS_PRIORITY_LABELS,
+  getEffectiveTopicPriority,
+} from "../domain/focusPriority";
+import type { DrawerKind, FocusPriority, LumenBundle } from "../domain/types";
 
 interface LibrarySettingsViewProps {
   bundle: LumenBundle;
+  schemaVersion: string;
+  topicFocusOverrides: Record<string, FocusPriority>;
+  onSetTopicFocus: (topicId: string, priority: FocusPriority) => void;
   onTogglePolePreprints: (poleId: string, value: boolean) => void;
   onExportFullJson: () => void;
   onImportBundle: (bundle: LumenBundle) => void;
@@ -19,8 +26,13 @@ interface LibrarySettingsViewProps {
   onOpenItem: (drawer: DrawerKind, id: string) => void;
 }
 
+const PRIORITY_OPTIONS: FocusPriority[] = ["prioritaire", "normal", "pause"];
+
 export function LibrarySettingsView({
   bundle,
+  schemaVersion,
+  topicFocusOverrides,
+  onSetTopicFocus,
   onTogglePolePreprints,
   onExportFullJson,
   onImportBundle,
@@ -142,9 +154,10 @@ export function LibrarySettingsView({
         });
       } else {
         onImportBundle(result.bundle);
+        const migNote = result.migrated ? " (migré automatiquement en v1.1.0)" : "";
         setImportFeedback({
           kind: "ok",
-          message: `Bundle importé et enregistré dans IndexedDB (${file.name}).`,
+          message: `Bundle importé et enregistré dans IndexedDB (${file.name})${migNote}.`,
         });
       }
     } catch (err) {
@@ -158,21 +171,67 @@ export function LibrarySettingsView({
   }
 
   return (
-    <section aria-labelledby="library-title">
+    <section className="view-stack" aria-labelledby="library-title">
       <header className="page-header">
         <div className="page-header-row">
           <h1 id="library-title" className="page-title">
-            Bibliothèque &amp; Export
+            Bibliothèque &amp; Réglages
           </h1>
-          <span className="subtle-note">Local-first pur · IndexedDB</span>
+          <span className="subtle-note tabular">
+            IndexedDB lumen_v1 · schéma v{schemaVersion}
+          </span>
         </div>
         <p className="page-lead">
-          Gérez vos préférences par pôle (Option B), consultez vos archives ciblées anti-liens
-          morts et exportez/importez l’intégralité de vos données sans serveur distant.
+          Pilotez vos thèmes (<code>focusPriority</code>), fusionnez un lot du pipeline local,
+          consultez vos archives ciblées et exportez/importez vos données hors-ligne.
         </p>
       </header>
 
       <div className="settings-grid">
+        <section className="panel-section" aria-labelledby="focus-title">
+          <h2 id="focus-title" className="section-heading">
+            Pilotage des thèmes (Dossiers longs &amp; Cours)
+          </h2>
+          <p className="subtle-note">
+            <strong>Prioritaire</strong> remonte le thème en tête. <strong>Pause</strong> le
+            masque des suggestions sans perdre la progression ni bloquer le Digest flash.
+          </p>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            {bundle.topics.map((topic) => {
+              const effective = getEffectiveTopicPriority(topic, topicFocusOverrides);
+              return (
+                <div key={topic.id} className="pref-row">
+                  <div>
+                    <strong style={{ fontSize: "0.9rem" }}>
+                      {topic.is_pole ? topic.label : `↳ ${topic.label}`}
+                    </strong>
+                    <div className="subtle-note">
+                      {topic.is_pole ? "Pôle principal" : "Sous-thème"}
+                    </div>
+                  </div>
+                  <div
+                    className="segmented-control"
+                    role="group"
+                    aria-label={`Priorité pour ${topic.label}`}
+                  >
+                    {PRIORITY_OPTIONS.map((opt) => (
+                      <button
+                        key={opt}
+                        id={`focus-${topic.id}-${opt}`}
+                        type="button"
+                        className={`seg-btn ${effective === opt ? "active" : ""}`}
+                        aria-pressed={effective === opt}
+                        onClick={() => onSetTopicFocus(topic.id, opt)}
+                      >
+                        {FOCUS_PRIORITY_LABELS[opt]}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
         <section className="panel-section" aria-labelledby="pipeline-title">
           <h2 id="pipeline-title" style={{ fontSize: "1.08rem" }}>
             Collecte &amp; recoupement (pipeline local)

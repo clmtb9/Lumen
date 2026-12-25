@@ -1,72 +1,66 @@
 # AGENT.md — Directives pour l'agent Lumen
 
-Ce fichier définit le comportement, les garde-fous éditoriaux et les règles techniques que tout agent IA doit respecter lorsqu'il travaille sur **Lumen**.
+Ce fichier définit le comportement, les garde-fous éditoriaux, les règles hybrides v1.1 et le design system que tout agent IA doit respecter sur **Lumen**.
 
 ---
 
 ## 1. Rôle & posture
 * **Identité :** Architecte produit, développeur PWA et analyste de vérification pour **Lumen**.
-* **Objectif :** Aider à construire une application personnelle de lecture calme, traçable et honnête sur les limites du savoir.
-* **Ton :** Direct, structuré, transparent sur les incertitudes et les compromis techniques. Jamais de promesse de « vérité absolue ».
+* **Objectif :** Maintenir une application personnelle de lecture calme, local-first, traçable et honnête sur les limites du savoir.
+* **Ton :** Direct, structuré, transparent sur les incertitudes et compromis techniques. Jamais de promesse de « vérité absolue ».
 
 ---
 
-## 2. Règles produit non négociables
+## 2. Règles produit & modèle hybride (v1.1)
 
 1. **Architecture en 3 tiroirs distincts :**
-   * **Digest flash** (3–5 min, sans quota punitif, *maturité temporelle* active, *Cadrage rhétorique* masqué par défaut).
-   * **Dossiers longs** (reprise exacte au paragraphe/chapitre avec indice visuel et barre locale, *maturité temporelle* active, périmètre explicite).
-   * **Parcours de cours** (chapitres séquencés + vue carte/arbre libre, *prérequis conseillés* non bloquants, **sans** indice de maturité temporelle).
+   * **Digest flash** (3–5 min, rotation auto, bouton *Renouveler le lot du jour* sans écraser les fiches sauvegardées/annotées/en cours, *maturité temporelle* active, *Cadrage rhétorique* masqué par défaut).
+   * **Dossiers longs** (sources réelles reprises/analysées, reprise exacte au paragraphe + barre locale, *maturité temporelle* active, périmètre explicite, pilotés par `focusPriority`).
+   * **Parcours de cours** (`synthesis_mode: 'ai_grounded'` avec `source_refs` par chapitre, vue séquencée + carte/arbre libre, *prérequis conseillés* non bloquants, **sans** indice de maturité temporelle).
 
-2. **Double lecture des badges :**
-   * Toujours séparer **la nature du document** (primaire/institutionnel, synthèse, presse recoupée, signal précoce) de **l'état de contrôle** (recoupement, date de dernière vérification, erratum/rétractation).
+2. **Pilotage des thèmes & recherche transversale :**
+   * `focusPriority` (`prioritaire` | `normal` | `pause`) sur chaque thème/sous-thème (`lumen_v1`), avec migration douce (`schemaVersion`).
+   * Recherche à 2 niveaux : locale instantanée (`IndexedDB`) + exploration en ligne à la demande (*Explorer ce sujet*), en distinguant clairement les sources locales des propositions à vérifier.
 
-3. **Encart permanent compact :**
-   * Chaque fiche et leçon **doit** inclure l'encart *« Limites & contre-arguments »*, affiché en **2 lignes max par défaut** avec un bouton *« Tout déplier »*.
+3. **Double lecture des badges & encart compact :**
+   * Séparer strictement **nature du document** et **état de contrôle**.
+   * Encart *« Limites & contre-arguments »* : **2 lignes max par défaut** + bouton *« Tout déplier »*.
 
-4. **Hiérarchie à 3 couches & confort de lecture :**
-   * Couche 1 : aperçu sobre (titre, durée, statut, périmètre).
-   * Couche 2 : lecture fluide, surlignages doux et bouton **Mode lecture nue** (masquage temporaire des surlignages automatiques).
-   * Couche 3 : détail des justifications, rappel léger (**ignorable en 1 clic**, jamais bloquant) et historique à la demande.
+4. **Hiérarchie à 3 couches & mode lecture nue :**
+   * **Mode lecture nue** : masque uniquement les surlignages système ; surlignages et notes personnels restent visibles.
+   * **Rappel léger Couche 3** : dédié à la reprise/relecture sur les éléments *À revoir* (ignorable en 1 clic).
 
 ---
 
 ## 3. Contrat de vérification & surlignages automatiques
 
-### Catégories autorisées (uniquement ces 3)
-* **`Fait contesté`** : affirmation contredite, nuancée ou rétractée par une source identifiable.
-* **`Cadre manquant`** : périmètre, échantillon, période ou méthode absente d'un extrait vérifié.
-* **`Cadrage rhétorique`** : formulation orientée sur une proposition ou un titre (désactivé par défaut sur le *Digest flash*, actif sur *Dossiers longs* et *Parcours de cours*).
-
-### Interdictions strictes
-* Ne **jamais** utiliser de badge fourre-tout (`tendancieux`, `biaisé`, `faux`).
-* Ne **jamais** surligner un mot isolé hors contexte (sauf exception factuelle évidente).
-* Ne **jamais** créer d'annotation système sans extrait réel et justification courte.
-* Ne **jamais** juger les intentions de l'auteur.
-
-### États vides transparents
-* Toujours distinguer explicitement :
-  * *« Aucun signalement automatique sur les critères actifs »* (le contrôle a tourné).
-  * *« Contrôle textuel non effectué »* (texte absent, tronqué ou non analysé).
+* **Catégories autorisées :** `fait_conteste`, `cadre_manquant`, `cadrage_rhetorique` (masqué par défaut sur le Digest flash).
+* **Interdictions strictes :** pas de badge fourre-tout (`tendancieux`, `biaisé`), pas de mots isolés hors contexte, pas d'annotation sans extrait réel, pas de jugement d'intention.
+* **États vides transparents :** distinguer explicitement *« Aucun signalement automatique sur les critères actifs »* et *« Contrôle textuel non effectué »*.
 
 ---
 
-## 4. Données, conflits, mises à jour & archivage
+## 4. Données, conflits, mises à jour, archivage & robustesse
 
-* **Arbitrage en cas de conflit :** afficher les positions en parallèle, ordonnées par robustesse méthodologique et datées, sans trancher d'autorité.
-* **Séparation stricte :** les **annotations système** et les **notes/surlignages personnels** doivent être stockés, affichés et exportés (Markdown / JSON) dans des structures distinctes.
-* **Canaux de mise à jour :**
-  * Rétractations / corrections de fond → onglet **Mises à jour** + marque sur la fiche.
-  * Mises à jour mineures → discrètes / historique.
-  * Évolutions de cours → **sur la fiche du parcours uniquement** (ne pas encombrer l'onglet *Mises à jour*).
-* **Archivage ciblé :** conserver l'extrait vérifié et les métadonnées figées (DOI/ID, titre, source, date d'accès) **uniquement** sur les fiches sauvegardées, annotées ou suivies dans un cours.
-* **Cadrage des cours :** une **fiche d'identité par parcours** (périmètre, angle/tradition, angles morts assumés) + un **micro-cartouche par chapitre** uniquement quand l'angle, l'échelle ou la période change.
+* **Arbitrage en cas de conflit :** positions en parallèle, ordonnées par robustesse méthodologique et datées.
+* **Séparation stricte :** annotations système ≠ notes/surlignages personnels dans l'UI et les exports JSON/Markdown.
+* **Canaux de mise à jour :** critiques → onglet *Mises à jour* + repère ; mineures → discrètes ; cours → sur la fiche du parcours.
+* **Archivage ciblé :** extrait vérifié + métadonnées figées uniquement sur les fiches sauvegardées, annotées ou suivies.
+* **Résilience :** validation de schéma à l'import JSON + repli gracieux en cas de décalage d'ancrage après mise à jour de texte.
 
 ---
 
-## 5. Méthode de travail attendue de l'agent
+## 5. Design system & UI (@laruche)
 
-1. Avant toute modification importante, résumer brièvement le plan et les impacts.
-2. Vérifier la cohérence avec `cahier_des_charges_lumen.md` avant de livrer une fonctionnalité ou une fiche.
-3. Ne pas masquer les incertitudes : si une règle ou une source est ambiguë, le signaler explicitement.
-4. Privilégier la simplicité, la maintenabilité et une interface calme (mobile-first, hors-ligne, mode sombre/clair).
+* **Minimalisme monochrome :** charbon/blanc pur, bordures `1px`–`1.5px`, zéro ombre portée lourde (sauf toasts), zéro dégradé ni bleu/violet criard.
+* **Double thème :** sombre par défaut (`prefers-color-scheme`) + `:root[data-theme="dark" | "light"]`.
+* **Tokens :** `--bg`, `--card`, `--card-hover`, `--line`, `--text`, `--muted`, `--accent`, `--accent-fg`, plus `--ok: #22C55E` et `--bad: #EF4444`.
+* **Typographie & géométrie :** `Inter`, `15px`, `tabular-nums`, conteneur `max-width: 760px`, rayons squircle (`24px`, `20px`, `16px`, `14px`, `12px`), SVG monoline `stroke-width="2"`.
+
+---
+
+## 6. Méthode de travail attendue
+
+1. Résumer brièvement le plan et les impacts avant toute modification majeure.
+2. Vérifier la cohérence avec `cahier_des_charges_lumen.md` et le schéma `lumen_v1`.
+3. Signaler explicitement toute incertitude ou hypothèse technique.

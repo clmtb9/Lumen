@@ -146,6 +146,8 @@ def build_editorial_feed(
                     "estimated_minutes": record["estimated_minutes"],
                     "recommended_prerequisite_ids": record.get("recommended_prerequisite_ids", []),
                     "chapter_framing_note": record.get("chapter_framing_note"),
+                    "synthesis_mode": "ai_grounded",
+                    "source_refs": list(record.get("source_refs") or source_ids),
                     "is_preprint_or_controversy": bool(record.get("is_preprint_or_controversy", False)),
                     "document_nature": record["document_nature"],
                     "verification_state": verification_state,
@@ -187,7 +189,7 @@ def build_editorial_feed(
         )
 
     editorial = {
-        "schema_version": "1.0.0",
+        "schema_version": "1.1.0",
         "generated_at": now_iso,
         "topics": [],
         "sources": _upsert_by_id([], new_sources),

@@ -1,6 +1,6 @@
 {
   "feed_version": "1.0.0",
-  "generated_at": "2026-12-25T19:02:59Z",
+  "generated_at": "2026-12-25T21:26:36Z",
   "pipeline_report": {
     "items_processed": 3,
     "annotations_accepted": 3,
@@ -39,8 +39,8 @@
     ]
   },
   "editorial": {
-    "schema_version": "1.0.0",
-    "generated_at": "2026-12-25T19:02:59Z",
+    "schema_version": "1.1.0",
+    "generated_at": "2026-12-25T21:26:36Z",
     "topics": [],
     "sources": [
       {
@@ -130,7 +130,7 @@
           "corroboration_status": "recoupe_multi_sources",
           "textual_check_status": "effectue",
           "unchecked_reason": null,
-          "last_verified_at": "2026-12-25T19:02:59Z",
+          "last_verified_at": "2026-12-25T21:26:36Z",
           "correction_status": "aucun"
         },
         "limits_box": {
@@ -233,7 +233,7 @@
           "corroboration_status": "source_unique_identifiee",
           "textual_check_status": "effectue",
           "unchecked_reason": null,
-          "last_verified_at": "2026-12-25T19:02:59Z",
+          "last_verified_at": "2026-12-25T21:26:36Z",
           "correction_status": "erratum"
         },
         "limits_box": {

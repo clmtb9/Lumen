@@ -23,7 +23,7 @@ export interface PipelineReport {
 }
 
 export interface EditorialFeedPayload {
-  feed_version: "1.0.0";
+  feed_version: "1.0.0" | "1.1.0";
   generated_at: string;
   pipeline_report?: PipelineReport;
   editorial: EditorialBundle;
@@ -101,7 +101,7 @@ export function validateEditorialFeed(raw: unknown): FeedValidationResult {
   }
 
   const candidate = raw as Record<string, unknown>;
-  if (candidate.feed_version !== "1.0.0") {
+  if (candidate.feed_version !== "1.0.0" && candidate.feed_version !== "1.1.0") {
     errors.push(`Version de flux non supportée : ${String(candidate.feed_version)}`);
   }
   if (!candidate.editorial || typeof candidate.editorial !== "object") {

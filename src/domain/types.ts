@@ -57,12 +57,23 @@ export type UpdateSeverity = "critique" | "mineure" | "evolution_cours";
 
 export type UpdateChannel = "updates_tab" | "item_history" | "course_card";
 
+export type FocusPriority = "prioritaire" | "normal" | "pause";
+
+export type SynthesisMode = "ai_grounded";
+
+export interface DailyFlashState {
+  dateKey: string;
+  activeIds: string[];
+  rotationIndex: number;
+}
+
 export interface Topic {
   id: string;
   slug: string;
   label: string;
   parent_id: string | null;
   is_pole: boolean;
+  focusPriority?: FocusPriority;
 }
 
 export interface PolePreference {
@@ -195,6 +206,8 @@ export interface Course {
   topic_ids: string[];
   identity_card: CourseIdentityCard;
   lesson_ids: string[];
+  synthesis_mode: SynthesisMode;
+  reference_source_ids?: string[];
   temporal_maturity?: never;
 }
 
@@ -207,6 +220,8 @@ export interface CourseLesson {
   estimated_minutes: number;
   recommended_prerequisite_ids: string[];
   chapter_framing_note: ChapterFramingNote | null;
+  synthesis_mode: SynthesisMode;
+  source_refs: string[];
   is_preprint_or_controversy: boolean;
   document_nature: DocumentNatureBadge;
   verification_state: VerificationStateBadge;
@@ -309,7 +324,7 @@ export interface SourceSnapshot {
 }
 
 export interface LumenBundle {
-  schema_version: "1.0.0";
+  schema_version: "1.0.0" | "1.1.0";
   generated_at: string;
   topics: Topic[];
   pole_preferences: PolePreference[];
@@ -329,7 +344,7 @@ export interface LumenBundle {
 }
 
 export interface EditorialBundle {
-  schema_version: "1.0.0";
+  schema_version: "1.0.0" | "1.1.0";
   generated_at: string;
   topics: Topic[];
   sources: SourceRef[];

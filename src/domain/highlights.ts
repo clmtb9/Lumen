@@ -234,36 +234,111 @@ export interface TextSegment {
   personalHighlights: PersonalHighlight[];
 }
 
+export interface ResolvedAnchor {
+  status: "exact" | "relocated" | "detached";
+  startOffset: number;
+  endOffset: number;
+}
+
 /**
- * Découpe un paragraphe en segments contigus sans perte ni décalage,
- * en gérant proprement les chevauchements entre annotations système et personnelles.
+ * Repli gracieux en cas de décalage d'ancrage après révision d'un paragraphe :
+ * 1) vérifie les offsets exacts
+ * 2) sinon tente une relocalisation exacte puis insensible à la casse
+ * 3) sinon marque 'detached' pour affichage hors-flux sans plantage.
  */
-export function segmentParagraphText(
+export function resolveAnchor(
+  paragraphText: string,
+  anchor: { exact_quote: string; start_offset: number; end_offset: number },
+): ResolvedAnchor {
+  const { exact_quote: quote, start_offset: start, end_offset: end } = anchor;
+  if (
+    start >= 0 &&
+    end > start &&
+    end <= paragraphText.length &&
+    paragraphText.slice(start, end) === quote
+  ) {
+    return { status: "exact", startOffset: start, endOffset: end };
+  }
+
+  if (quote.length > 0) {
+    const exactIdx = paragraphText.indexOf(quote);
+    if (exactIdx !== -1) {
+      return {
+        status: "relocated",
+        startOffset: exactIdx,
+        endOffset: exactIdx + quote.length,
+      };
+    }
+
+    const lowerIdx = paragraphText.toLowerCase().indexOf(quote.toLowerCase());
+    if (lowerIdx !== -1) {
+      return {
+        status: "relocated",
+        startOffset: lowerIdx,
+        endOffset: lowerIdx + quote.length,
+      };
+    }
+  }
+
+  return { status: "detached", startOffset: -1, endOffset: -1 };
+}
+
+export interface SegmentedParagraphResult {
+  segments: TextSegment[];
+  detachedSystem: SystemAnnotation[];
+  detachedPersonal: PersonalHighlight[];
+  relocatedCount: number;
+}
+
+export function segmentParagraphTextWithFallback(
   text: string,
   visibleSystemAnnotations: SystemAnnotation[],
   personalHighlights: PersonalHighlight[],
-): TextSegment[] {
+): SegmentedParagraphResult {
   const length = text.length;
   if (length === 0) {
-    return [];
+    return {
+      segments: [],
+      detachedSystem: visibleSystemAnnotations,
+      detachedPersonal: personalHighlights,
+      relocatedCount: 0,
+    };
+  }
+
+  const detachedSystem: SystemAnnotation[] = [];
+  const detachedPersonal: PersonalHighlight[] = [];
+  let relocatedCount = 0;
+
+  const resolvedSys: Array<{ ann: SystemAnnotation; start: number; end: number }> = [];
+  for (const ann of visibleSystemAnnotations) {
+    const r = resolveAnchor(text, ann.anchor);
+    if (r.status === "detached") {
+      detachedSystem.push(ann);
+    } else {
+      if (r.status === "relocated") relocatedCount += 1;
+      resolvedSys.push({ ann, start: r.startOffset, end: r.endOffset });
+    }
+  }
+
+  const resolvedPers: Array<{ ph: PersonalHighlight; start: number; end: number }> = [];
+  for (const ph of personalHighlights) {
+    const r = resolveAnchor(text, ph.anchor);
+    if (r.status === "detached") {
+      detachedPersonal.push(ph);
+    } else {
+      if (r.status === "relocated") relocatedCount += 1;
+      resolvedPers.push({ ph, start: r.startOffset, end: r.endOffset });
+    }
   }
 
   const boundarySet = new Set<number>([0, length]);
-  for (const ann of visibleSystemAnnotations) {
-    const start = Math.max(0, Math.min(length, ann.anchor.start_offset));
-    const end = Math.max(0, Math.min(length, ann.anchor.end_offset));
-    if (start < end) {
-      boundarySet.add(start);
-      boundarySet.add(end);
-    }
+  for (const s of resolvedSys) {
+    boundarySet.add(s.start);
+    boundarySet.add(s.end);
   }
-  for (const ph of personalHighlights) {
-    const start = Math.max(0, Math.min(length, ph.anchor.start_offset));
-    const end = Math.max(0, Math.min(length, ph.anchor.end_offset));
-    if (start < end) {
-      boundarySet.add(start);
-      boundarySet.add(end);
-    }
+  for (const p of resolvedPers) {
+    boundarySet.add(p.start);
+    boundarySet.add(p.end);
   }
 
   const boundaries = Array.from(boundarySet).sort((a, b) => a - b);
@@ -274,23 +349,36 @@ export function segmentParagraphText(
     const end = boundaries[i + 1];
     if (start >= end) continue;
 
-    const sys = visibleSystemAnnotations.filter(
-      (a) => a.anchor.start_offset <= start && a.anchor.end_offset >= end,
-    );
-    const pers = personalHighlights.filter(
-      (h) => h.anchor.start_offset <= start && h.anchor.end_offset >= end,
-    );
-
     segments.push({
       start,
       end,
       text: text.slice(start, end),
-      systemAnnotations: sys,
-      personalHighlights: pers,
+      systemAnnotations: resolvedSys
+        .filter((s) => s.start <= start && s.end >= end)
+        .map((s) => s.ann),
+      personalHighlights: resolvedPers
+        .filter((p) => p.start <= start && p.end >= end)
+        .map((p) => p.ph),
     });
   }
 
-  return segments;
+  return { segments, detachedSystem, detachedPersonal, relocatedCount };
+}
+
+/**
+ * Découpe un paragraphe en segments contigus sans perte ni décalage,
+ * en gérant proprement les chevauchements et la relocalisation d'ancrage.
+ */
+export function segmentParagraphText(
+  text: string,
+  visibleSystemAnnotations: SystemAnnotation[],
+  personalHighlights: PersonalHighlight[],
+): TextSegment[] {
+  return segmentParagraphTextWithFallback(
+    text,
+    visibleSystemAnnotations,
+    personalHighlights,
+  ).segments;
 }
 
 export function formatShortDate(iso: string | null): string {

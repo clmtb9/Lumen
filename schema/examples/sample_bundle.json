@@ -1,48 +1,70 @@
 {
-  "schema_version": "1.0.0",
-  "generated_at": "2026-12-25T15:00:00Z",
+  "schema_version": "1.1.0",
+  "generated_at": "2026-12-25T21:00:00Z",
   "topics": [
     {
       "id": "topic-ecologie",
       "slug": "ecologie",
       "label": "Écologie & Énergie",
       "parent_id": null,
-      "is_pole": true
+      "is_pole": true,
+      "focusPriority": "prioritaire"
     },
     {
       "id": "topic-reseaux",
       "slug": "reseaux-electriques",
       "label": "Réseaux électriques",
       "parent_id": "topic-ecologie",
-      "is_pole": false
+      "is_pole": false,
+      "focusPriority": "normal"
     },
     {
       "id": "topic-sciences",
       "slug": "sciences-sante",
       "label": "Sciences & Santé",
       "parent_id": null,
-      "is_pole": true
+      "is_pole": true,
+      "focusPriority": "normal"
     },
     {
       "id": "topic-ia-sante",
       "slug": "ia-sante",
       "label": "IA & Santé",
       "parent_id": "topic-sciences",
-      "is_pole": false
+      "is_pole": false,
+      "focusPriority": "normal"
     },
     {
       "id": "topic-histoire",
       "slug": "histoire",
       "label": "Histoire",
       "parent_id": null,
-      "is_pole": true
+      "is_pole": true,
+      "focusPriority": "normal"
     },
     {
       "id": "topic-methode-hist",
       "slug": "methode-historique",
       "label": "Méthode historique",
       "parent_id": "topic-histoire",
-      "is_pole": false
+      "is_pole": false,
+      "focusPriority": "normal"
+    },
+    {
+      "id": "topic-economie",
+      "slug": "economie",
+      "label": "Économie",
+      "parent_id": null,
+      "is_pole": true,
+      "focusPriority": "normal"
+    },
+    {
+      "id": "topic-politiques-publiques",
+      "slug": "politiques-publiques",
+      "label": "Politiques publiques",
+      "parent_id": "topic-economie",
+      "is_pole": false,
+      "focusPriority": "normal"
     }
   ],
   "pole_preferences": [
@@ -56,6 +78,10 @@
     },
     {
       "pole_id": "topic-histoire",
+      "show_preprints_and_controversies": true
+    },
+    {
+      "pole_id": "topic-economie",
       "show_preprints_and_controversies": true
     }
   ],
@@ -125,6 +151,50 @@
       "url": "https://example.org/archives-cantonales-1847",
       "published_at": "1851-01-12",
       "accessed_at": "2026-12-18T14:30:00Z"
+    },
+    {
+      "id": "src-insee-salaires-2026",
+      "doi_or_id": "INSEE-IP-2026-198",
+      "title": "Évolution comparée des salaires réels et des prix à la consommation (2021–2026)",
+      "source_name": "INSEE",
+      "document_family": "texte_institutionnel",
+      "document_nature": "source_primaire_institutionnelle",
+      "url": "https://example.org/insee-salaires-2026",
+      "published_at": "2026-10-08",
+      "accessed_at": "2026-12-24T09:00:00Z"
+    },
+    {
+      "id": "src-bce-inflation-2025",
+      "doi_or_id": "ECB-WP-2025-3112",
+      "title": "Wages, markups and inflation persistence in the euro area",
+      "source_name": "Banque centrale européenne",
+      "document_family": "etude_revue",
+      "document_nature": "synthese_meta_analyse",
+      "url": "https://example.org/ecb-wp-3112",
+      "published_at": "2025-09-22",
+      "accessed_at": "2026-12-24T09:15:00Z"
+    },
+    {
+      "id": "src-sommeil-meta-2025",
+      "doi_or_id": "10.1000/lumen.2025.091",
+      "title": "Consolidation mnésique et siestes courtes : revue systématique",
+      "source_name": "Cahiers de neurosciences cognitives",
+      "document_family": "etude_revue",
+      "document_nature": "synthese_meta_analyse",
+      "url": "https://example.org/revue-sommeil-2025",
+      "published_at": "2025-06-14",
+      "accessed_at": "2026-12-23T16:00:00Z"
+    },
+    {
+      "id": "src-bnf-ocr-2026",
+      "doi_or_id": "BNF-TECH-2026-12",
+      "title": "Qualité OCR et biais d'indexation sur les corpus de presse ancienne",
+      "source_name": "Bibliothèque nationale (note technique)",
+      "document_family": "texte_institutionnel",
+      "document_nature": "source_primaire_institutionnelle",
+      "url": "https://example.org/bnf-ocr-2026",
+      "published_at": "2026-05-19",
+      "accessed_at": "2026-12-22T14:20:00Z"
     }
   ],
   "source_conflicts": [
@@ -263,6 +333,153 @@
         "src-preprint-triage-2026"
       ],
       "conflict_ids": []
+    },
+    {
+      "id": "df-inflation-2026",
+      "drawer": "digest_flash",
+      "title": "Salaires réels en 2026 : rattrapage inégal selon les branches",
+      "topic_ids": [
+        "topic-economie",
+        "topic-politiques-publiques"
+      ],
+      "estimated_minutes": 4,
+      "temporal_maturity": "en_consolidation",
+      "is_preprint_or_controversy": false,
+      "document_nature": {
+        "nature": "source_primaire_institutionnelle",
+        "document_family": "texte_institutionnel"
+      },
+      "verification_state": {
+        "corroboration_status": "recoupe_multi_sources",
+        "textual_check_status": "effectue",
+        "unchecked_reason": null,
+        "last_verified_at": "2026-12-24T10:00:00Z",
+        "correction_status": "aucun"
+      },
+      "limits_box": {
+        "compact_summary": "Moyennes nationales qui masquent de forts écarts entre secteurs et statuts d'emploi.",
+        "items": [
+          {
+            "kind": "limite_methodologique",
+            "summary": "Les primes ponctuelles sont distinguées ou intégrées différemment selon l'indicateur retenu.",
+            "source_ids": [
+              "src-insee-salaires-2026"
+            ]
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "id": "p-df3-01",
+          "text": "Une note statistique observe un rattrapage partiel du salaire réel médian en 2026, après plusieurs trimestres de recul face à l'inflation cumulée depuis 2021."
+        },
+        {
+          "id": "p-df3-02",
+          "text": "Les écarts restent sensibles selon la taille des entreprises, les accords de branche et la part des primes exceptionnelles non pérennes."
+        }
+      ],
+      "source_ids": [
+        "src-insee-salaires-2026",
+        "src-bce-inflation-2025"
+      ],
+      "conflict_ids": []
+    },
+    {
+      "id": "df-memoire-sommeil-2026",
+      "drawer": "digest_flash",
+      "title": "Siestes courtes et rappel mnésique : ce que mesurent les revues",
+      "topic_ids": [
+        "topic-sciences"
+      ],
+      "estimated_minutes": 3,
+      "temporal_maturity": "stabilise",
+      "is_preprint_or_controversy": false,
+      "document_nature": {
+        "nature": "synthese_meta_analyse",
+        "document_family": "etude_revue"
+      },
+      "verification_state": {
+        "corroboration_status": "recoupe_multi_sources",
+        "textual_check_status": "effectue",
+        "unchecked_reason": null,
+        "last_verified_at": "2026-12-23T16:30:00Z",
+        "correction_status": "aucun"
+      },
+      "limits_box": {
+        "compact_summary": "Effets mesurés surtout sur de jeunes adultes en laboratoire, loin des contextes quotidiens.",
+        "items": [
+          {
+            "kind": "limite_methodologique",
+            "summary": "Les protocoles varient sur la durée de sieste et le type de tâche mémorielle évaluée.",
+            "source_ids": [
+              "src-sommeil-meta-2025"
+            ]
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "id": "p-df4-01",
+          "text": "Une synthèse d'études sur les siestes de vingt minutes décrit une amélioration de 11 % de certains tests de rappel à court terme en conditions de laboratoire."
+        },
+        {
+          "id": "p-df4-02",
+          "text": "Les auteurs rappellent que ces effets varient fortement selon la dette de sommeil préalable et le moment de la journée."
+        }
+      ],
+      "source_ids": [
+        "src-sommeil-meta-2025"
+      ],
+      "conflict_ids": []
+    },
+    {
+      "id": "df-archives-numeriques-2026",
+      "drawer": "digest_flash",
+      "title": "Presse ancienne numérisée : les pièges discrets de l'OCR",
+      "topic_ids": [
+        "topic-histoire",
+        "topic-methode-hist"
+      ],
+      "estimated_minutes": 4,
+      "temporal_maturity": "stabilise",
+      "is_preprint_or_controversy": false,
+      "document_nature": {
+        "nature": "source_primaire_institutionnelle",
+        "document_family": "texte_institutionnel"
+      },
+      "verification_state": {
+        "corroboration_status": "source_unique_identifiee",
+        "textual_check_status": "effectue",
+        "unchecked_reason": null,
+        "last_verified_at": "2026-12-22T15:00:00Z",
+        "correction_status": "aucun"
+      },
+      "limits_box": {
+        "compact_summary": "Le taux d'erreur dépend fortement de la police typographique, de l'encrage et du papier d'époque.",
+        "items": [
+          {
+            "kind": "limite_methodologique",
+            "summary": "Les requêtes par mot-clé sous-estiment les occurrences dégradées sur les colonnes étroites.",
+            "source_ids": [
+              "src-bnf-ocr-2026"
+            ]
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "id": "p-df5-01",
+          "text": "La numérisation de masse de la presse du XIXe siècle produit encore des erreurs de reconnaissance de caractères qui fausse parfois les comptages lexicaux automatisés."
+        },
+        {
+          "id": "p-df5-02",
+          "text": "Les historiens recommandent de contrôler systématiquement un échantillon de fac-similés avant d'interpréter une courbe de fréquence brute."
+        }
+      ],
+      "source_ids": [
+        "src-bnf-ocr-2026"
+      ],
+      "conflict_ids": []
     }
   ],
   "long_dossiers": [
@@ -362,6 +579,65 @@
       "conflict_ids": [
         "conf-stockage-2026"
       ]
+    },
+    {
+      "id": "dl-inflation-salaires-2026",
+      "drawer": "dossier_long",
+      "title": "Boucle prix-salaires en zone euro : retour sur 2021–2026",
+      "topic_ids": [
+        "topic-economie",
+        "topic-politiques-publiques"
+      ],
+      "estimated_minutes": 18,
+      "scope": "Couvre l'évolution des salaires négociés et des marges en zone euro (2021–2026) ; exclut les politiques fiscales nationales hors cotisations.",
+      "temporal_maturity": "en_consolidation",
+      "is_preprint_or_controversy": false,
+      "document_nature": {
+        "nature": "synthese_meta_analyse",
+        "document_family": "etude_revue"
+      },
+      "verification_state": {
+        "corroboration_status": "recoupe_multi_sources",
+        "textual_check_status": "effectue",
+        "unchecked_reason": null,
+        "last_verified_at": "2026-12-24T10:30:00Z",
+        "correction_status": "aucun"
+      },
+      "limits_box": {
+        "compact_summary": "La décomposition entre profits et salaires reste sensible à l'année de référence et à la mesure de la productivité.",
+        "items": [
+          {
+            "kind": "limite_methodologique",
+            "summary": "Les séries trimestrielles de coûts salariaux unitaires subissent des révisions ultérieures notables.",
+            "source_ids": [
+              "src-bce-inflation-2025",
+              "src-insee-salaires-2026"
+            ]
+          }
+        ]
+      },
+      "chapters": [
+        {
+          "id": "ch-dl2-01",
+          "order": 1,
+          "title": "Choc d'offre et décalage de négociation",
+          "paragraphs": [
+            {
+              "id": "p-dl2-01",
+              "text": "Les revalorisations salariales suivent généralement l'inflation avec un retard de deux à quatre trimestres, lié au calendrier des négociations collectives."
+            },
+            {
+              "id": "p-dl2-02",
+              "text": "Dans les économies peu indexées, la hausse initiale des prix de l'énergie a d'abord pesé sur le pouvoir d'achat réel avant d'être partiellement rattrapée."
+            }
+          ]
+        }
+      ],
+      "source_ids": [
+        "src-insee-salaires-2026",
+        "src-bce-inflation-2025"
+      ],
+      "conflict_ids": []
     }
   ],
   "courses": [
@@ -384,6 +660,37 @@
         "lesson-hist-01",
         "lesson-hist-02",
         "lesson-hist-03"
+      ],
+      "synthesis_mode": "ai_grounded",
+      "reference_source_ids": [
+        "src-manuel-hist-2024",
+        "src-archives-1847",
+        "src-bnf-ocr-2026"
+      ]
+    },
+    {
+      "id": "course-systeme-elec",
+      "title": "Comprendre l'équilibre d'un réseau électrique décarboné",
+      "topic_ids": [
+        "topic-ecologie",
+        "topic-reseaux"
+      ],
+      "synthesis_mode": "ai_grounded",
+      "reference_source_ids": [
+        "src-rte-2026",
+        "src-meta-stockage-2025",
+        "src-note-inst-2026"
+      ],
+      "identity_card": {
+        "scope": "Bases physiques et économiques de l'équilibre offre-demande et du stockage court terme.",
+        "dominant_tradition": "Synthèse pédagogique appuyée sur les bilans publics européens et méta-analyses récentes.",
+        "acknowledged_blind_spots": [
+          "Ne traite pas des vecteurs chaleur industrielle haute température ni de l'hydrogène."
+        ]
+      },
+      "lesson_ids": [
+        "lesson-elec-01",
+        "lesson-elec-02"
       ]
     }
   ],
@@ -434,7 +741,11 @@
       "source_ids": [
         "src-manuel-hist-2024"
       ],
-      "conflict_ids": []
+      "conflict_ids": [],
+      "synthesis_mode": "ai_grounded",
+      "source_refs": [
+        "src-manuel-hist-2024"
+      ]
     },
     {
       "id": "lesson-hist-02",
@@ -490,7 +801,11 @@
       "source_ids": [
         "src-manuel-hist-2024"
       ],
-      "conflict_ids": []
+      "conflict_ids": [],
+      "synthesis_mode": "ai_grounded",
+      "source_refs": [
+        "src-manuel-hist-2024"
+      ]
     },
     {
       "id": "lesson-hist-03",
@@ -547,7 +862,120 @@
         "src-archives-1847",
         "src-manuel-hist-2024"
       ],
+      "conflict_ids": [],
+      "synthesis_mode": "ai_grounded",
+      "source_refs": [
+        "src-archives-1847",
+        "src-manuel-hist-2024"
+      ]
+    },
+    {
+      "id": "lesson-elec-01",
+      "drawer": "parcours_cours",
+      "course_id": "course-systeme-elec",
+      "sequence_order": 1,
+      "title": "Fréquence, pointes et marges de réserve",
+      "estimated_minutes": 5,
+      "recommended_prerequisite_ids": [],
+      "chapter_framing_note": null,
+      "synthesis_mode": "ai_grounded",
+      "source_refs": [
+        "src-rte-2026"
+      ],
+      "is_preprint_or_controversy": false,
+      "document_nature": {
+        "nature": "synthese_meta_analyse",
+        "document_family": "archive_cours"
+      },
+      "verification_state": {
+        "corroboration_status": "recoupe_multi_sources",
+        "textual_check_status": "effectue",
+        "unchecked_reason": null,
+        "last_verified_at": "2026-12-24T12:00:00Z",
+        "correction_status": "aucun"
+      },
+      "limits_box": {
+        "compact_summary": "Synthèse simplifiée à l'échelle nationale ; les congestions locales de distribution ne sont pas modélisées.",
+        "items": [
+          {
+            "kind": "limite_methodologique",
+            "summary": "La stabilité réelle du réseau dépend aussi de l'inertie mécanique et des interconnexions voisines.",
+            "source_ids": [
+              "src-rte-2026"
+            ]
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "id": "p-el1-01",
+          "text": "Un réseau électrique alternatif ne stocke pas directement l'énergie en transit : la production et la consommation doivent rester ajustées à chaque instant autour de 50 Hz."
+        }
+      ],
+      "source_ids": [
+        "src-rte-2026"
+      ],
       "conflict_ids": []
+    },
+    {
+      "id": "lesson-elec-02",
+      "drawer": "parcours_cours",
+      "course_id": "course-systeme-elec",
+      "sequence_order": 2,
+      "title": "Rôle et limites économiques du stockage 4 heures",
+      "estimated_minutes": 6,
+      "recommended_prerequisite_ids": [
+        "lesson-elec-01"
+      ],
+      "chapter_framing_note": {
+        "changed_dimensions": [
+          "echelle"
+        ],
+        "note": "Passage de l'équilibrage instantané à l'arbitrage journalier par batteries stationnaires."
+      },
+      "synthesis_mode": "ai_grounded",
+      "source_refs": [
+        "src-meta-stockage-2025",
+        "src-note-inst-2026"
+      ],
+      "is_preprint_or_controversy": false,
+      "document_nature": {
+        "nature": "synthese_meta_analyse",
+        "document_family": "archive_cours"
+      },
+      "verification_state": {
+        "corroboration_status": "recoupe_multi_sources",
+        "textual_check_status": "effectue",
+        "unchecked_reason": null,
+        "last_verified_at": "2026-12-24T12:15:00Z",
+        "correction_status": "aucun"
+      },
+      "limits_box": {
+        "compact_summary": "Les batteries 4 h couvrent surtout les pointes journalières, pas les creux hivernaux multi-semaines.",
+        "items": [
+          {
+            "kind": "contre_argument",
+            "summary": "Les hypothèses de taux d'actualisation font fortement diverger le coût complet calculé.",
+            "source_ids": [
+              "src-meta-stockage-2025",
+              "src-note-inst-2026"
+            ]
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "id": "p-el2-01",
+          "text": "Les systèmes stationnaires de quatre heures déplacent efficacement une production solaire de milieu de journée vers la pointe du soir, mais n'assurent pas l'équilibrage saisonnier."
+        }
+      ],
+      "source_ids": [
+        "src-meta-stockage-2025",
+        "src-note-inst-2026"
+      ],
+      "conflict_ids": [
+        "conf-stockage-2026"
+      ]
     }
   ],
   "system_annotations": [
@@ -689,6 +1117,25 @@
       "exception_rationale": null,
       "supporting_source_ids": [
         "src-archives-1847"
+      ]
+    },
+    {
+      "id": "sys-ann-009",
+      "target_drawer": "digest_flash",
+      "target_id": "df-memoire-sommeil-2026",
+      "anchor": {
+        "paragraph_id": "p-df4-01",
+        "exact_quote": "amélioration de 11 %",
+        "start_offset": 66,
+        "end_offset": 86
+      },
+      "category": "cadre_manquant",
+      "short_justification": "Le paragraphe ne précise ni la taille cumulée de l'échantillon ni la durée de suivi après la sieste.",
+      "is_isolated_word_exception": false,
+      "exception_rationale": null,
+      "missing_dimensions": [
+        "echantillon",
+        "periode"
       ]
     }
   ],

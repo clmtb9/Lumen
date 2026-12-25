@@ -1,33 +1,63 @@
+import { useState } from "react";
 import { Bookmark, Clock } from "lucide-react";
 import { DualBadges, TemporalMaturityBadge } from "../components/Badges";
 import { LimitsBox } from "../components/LimitsBox";
-import type { LumenBundle } from "../domain/types";
+import { getItemFocusPriority, sortAndPartitionByFocus } from "../domain/focusPriority";
+import type { FocusPriority, LumenBundle } from "../domain/types";
 
 interface DossiersViewProps {
   bundle: LumenBundle;
+  topicFocusOverrides: Record<string, FocusPriority>;
   onOpenItem: (id: string) => void;
 }
 
-export function DossiersView({ bundle, onOpenItem }: DossiersViewProps) {
+export function DossiersView({
+  bundle,
+  topicFocusOverrides,
+  onOpenItem,
+}: DossiersViewProps) {
+  const [showPaused, setShowPaused] = useState(false);
   const sourcesById = new Map(bundle.sources.map((s) => [s.id, s]));
 
+  const partition = sortAndPartitionByFocus(
+    bundle.long_dossiers,
+    bundle.topics,
+    topicFocusOverrides,
+  );
+  const activeDossiers = [...partition.prioritized, ...partition.normal];
+  const displayed = showPaused
+    ? [...activeDossiers, ...partition.paused]
+    : activeDossiers;
+
   return (
-    <section aria-labelledby="dossiers-title">
+    <section className="view-stack" aria-labelledby="dossiers-title">
       <header className="page-header">
         <div className="page-header-row">
           <h1 id="dossiers-title" className="page-title">
             Dossiers longs
           </h1>
-          <span className="subtle-note">Reprise exacte au paragraphe · périmètre explicite</span>
+          <span className="subtle-note">Reprise au paragraphe · pilotés par priorité</span>
         </div>
         <p className="page-lead">
-          Lectures approfondies de type livre avec barre de progression locale, conflits de sources
-          présentés en parallèle et les trois catégories de surlignages actives par défaut.
+          Lectures approfondies ancrées sur des sources réelles. Les thèmes marqués{" "}
+          <strong>Prioritaire</strong> sont remontés automatiquement ; les thèmes en{" "}
+          <strong>Pause</strong> sont masqués sans perte de progression.
         </p>
       </header>
 
       <div className="item-list">
-        {bundle.long_dossiers.map((dossier) => {
+        {displayed.length === 0 && (
+          <div className="empty-dashed">
+            <span>Tous les dossiers longs actuels appartiennent à des thèmes en pause.</span>
+          </div>
+        )}
+
+        {displayed.map((dossier) => {
+          const priority = getItemFocusPriority(
+            dossier.topic_ids,
+            bundle.topics,
+            topicFocusOverrides,
+          );
           const state = bundle.user_item_states.find(
             (s) => s.target_drawer === "dossier_long" && s.target_id === dossier.id,
           );
@@ -44,16 +74,22 @@ export function DossiersView({ bundle, onOpenItem }: DossiersViewProps) {
               <div className="card-meta-top">
                 <div className="toolbar-row">
                   <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-                    <Clock size={13} aria-hidden="true" />
-                    {dossier.estimated_minutes} min
+                    <Clock size={13} strokeWidth={2} aria-hidden="true" />
+                    <span className="tabular">{dossier.estimated_minutes}</span> min
                   </span>
                   <TemporalMaturityBadge maturity={dossier.temporal_maturity} />
+                  {priority === "prioritaire" && (
+                    <span className="badge-tag is-priority">Prioritaire</span>
+                  )}
+                  {priority === "pause" && (
+                    <span className="badge-tag">Thème en pause</span>
+                  )}
                   {state?.needs_review && (
                     <span className="badge-tag status-a_revoir">À revoir</span>
                   )}
                 </div>
-                <span className="subtle-note">
-                  {dossier.chapters.length} chapitres · {dossier.conflict_ids.length} conflit(s) de sources
+                <span className="subtle-note tabular">
+                  {dossier.chapters.length} chapitres · {dossier.conflict_ids.length} conflit(s)
                 </span>
               </div>
 
@@ -92,10 +128,12 @@ export function DossiersView({ bundle, onOpenItem }: DossiersViewProps) {
                     </div>
                     <div className="progress-caption">
                       <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-                        <Bookmark size={11} aria-hidden="true" />
+                        <Bookmark size={11} strokeWidth={2} aria-hidden="true" />
                         {currentChapter ? `Ch. ${currentChapter.order} — ${currentChapter.title}` : "Reprise enregistrée"}
                       </span>
-                      <span>{Math.round(progress.local_progress_ratio * 100)} %</span>
+                      <span className="tabular">
+                        {Math.round(progress.local_progress_ratio * 100)} %
+                      </span>
                     </div>
                   </div>
                 ) : (
@@ -104,7 +142,7 @@ export function DossiersView({ bundle, onOpenItem }: DossiersViewProps) {
 
                 <div className="toolbar-row">
                   {noteCount > 0 && (
-                    <span className="subtle-note">{noteCount} note(s) perso</span>
+                    <span className="subtle-note tabular">{noteCount} note(s) perso</span>
                   )}
                   <button
                     type="button"
@@ -119,6 +157,25 @@ export function DossiersView({ bundle, onOpenItem }: DossiersViewProps) {
           );
         })}
       </div>
+
+      {partition.paused.length > 0 && (
+        <div className="empty-dashed">
+          <div className="toolbar-row" style={{ justifyContent: "space-between", width: "100%" }}>
+            <span className="tabular">
+              {partition.paused.length} dossier(s) issu(s) de thèmes en pause (progression et
+              archives conservées).
+            </span>
+            <button
+              id="btn-toggle-paused-dossiers"
+              type="button"
+              className="btn btn-sm"
+              onClick={() => setShowPaused((prev) => !prev)}
+            >
+              {showPaused ? "Masquer" : "Afficher"}
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

@@ -276,11 +276,64 @@ const VALID_CATEGORIES = new Set([
 export interface ValidationResult {
   valid: boolean;
   errors: string[];
+  migrated?: boolean;
   bundle?: LumenBundle;
+}
+
+const VALID_FOCUS = new Set(["prioritaire", "normal", "pause"]);
+const FORBIDDEN_VERDICT_KEYS = ["winner", "is_true", "verdict", "preferred_position"];
+
+/**
+ * Migration douce d'un bundle v1.0.0 vers v1.1.0 :
+ * - focusPriority: "normal" par défaut sur les thèmes
+ * - synthesis_mode: "ai_grounded" sur les cours/leçons
+ * - source_refs dérivés de source_ids si absents
+ */
+export function migrateBundleToV11(raw: LumenBundle): {
+  bundle: LumenBundle;
+  migrated: boolean;
+} {
+  let migrated = raw.schema_version !== "1.1.0";
+
+  const topics = raw.topics.map((t) => {
+    if (t.focusPriority) return t;
+    migrated = true;
+    return { ...t, focusPriority: "normal" as const };
+  });
+
+  const courses = raw.courses.map((c) => {
+    if (c.synthesis_mode === "ai_grounded") return c;
+    migrated = true;
+    return { ...c, synthesis_mode: "ai_grounded" as const };
+  });
+
+  const course_lessons = raw.course_lessons.map((l) => {
+    const needsMode = l.synthesis_mode !== "ai_grounded";
+    const needsRefs = !Array.isArray(l.source_refs) || l.source_refs.length === 0;
+    if (!needsMode && !needsRefs) return l;
+    migrated = true;
+    return {
+      ...l,
+      synthesis_mode: "ai_grounded" as const,
+      source_refs: needsRefs ? [...l.source_ids] : l.source_refs,
+    };
+  });
+
+  return {
+    bundle: {
+      ...raw,
+      schema_version: "1.1.0",
+      topics,
+      courses,
+      course_lessons,
+    },
+    migrated,
+  };
 }
 
 /**
  * Validation client des invariants critiques avant tout import JSON local-first.
+ * Supporte la migration douce 1.0.0 -> 1.1.0.
  */
 export function validateImportedBundle(raw: unknown): ValidationResult {
   const errors: string[] = [];
@@ -294,31 +347,66 @@ export function validateImportedBundle(raw: unknown): ValidationResult {
       errors.push(`Clé racine manquante : ${key}`);
     }
   }
-  if (candidate.schema_version !== "1.0.0") {
+  if (candidate.schema_version !== "1.0.0" && candidate.schema_version !== "1.1.0") {
     errors.push(`Version de schéma non supportée : ${String(candidate.schema_version)}`);
   }
   if (errors.length > 0) {
     return { valid: false, errors };
   }
 
-  const bundle = candidate as unknown as LumenBundle;
+  const input = candidate as unknown as LumenBundle;
 
-  for (const course of bundle.courses) {
+  for (const topic of input.topics) {
+    if (topic.focusPriority !== undefined && !VALID_FOCUS.has(topic.focusPriority)) {
+      errors.push(`focusPriority invalide sur le thème ${topic.id} : ${String(topic.focusPriority)}.`);
+    }
+  }
+
+  for (const flash of input.digest_flashes) {
+    if (!flash.limits_box?.compact_summary?.trim() || !flash.limits_box?.items?.length) {
+      errors.push(`Encart limits_box manquant ou vide sur ${flash.id}.`);
+    }
+  }
+  for (const dossier of input.long_dossiers) {
+    if (!dossier.limits_box?.compact_summary?.trim() || !dossier.limits_box?.items?.length) {
+      errors.push(`Encart limits_box manquant ou vide sur ${dossier.id}.`);
+    }
+  }
+
+  for (const course of input.courses) {
     if ("temporal_maturity" in (course as unknown as Record<string, unknown>)) {
       errors.push(`'temporal_maturity' est strictement interdit sur le parcours ${course.id}.`);
     }
   }
-  for (const lesson of bundle.course_lessons) {
+  for (const lesson of input.course_lessons) {
     if ("temporal_maturity" in (lesson as unknown as Record<string, unknown>)) {
       errors.push(`'temporal_maturity' est strictement interdit sur la leçon ${lesson.id}.`);
+    }
+    if (!lesson.limits_box?.compact_summary?.trim() || !lesson.limits_box?.items?.length) {
+      errors.push(`Encart limits_box manquant ou vide sur ${lesson.id}.`);
+    }
+  }
+
+  for (const conf of input.source_conflicts) {
+    for (const k of FORBIDDEN_VERDICT_KEYS) {
+      if (k in (conf as unknown as Record<string, unknown>)) {
+        errors.push(`Champ de verdict interdit (${k}) sur le conflit ${conf.id}.`);
+      }
     }
   }
 
   const sysIds = new Set<string>();
-  for (const ann of bundle.system_annotations) {
+  for (const ann of input.system_annotations) {
     sysIds.add(ann.id);
     if (!VALID_CATEGORIES.has(ann.category)) {
       errors.push(`Catégorie de surlignage interdite : ${String(ann.category)}`);
+    }
+    if (
+      typeof ann.anchor?.start_offset !== "number" ||
+      typeof ann.anchor?.end_offset !== "number" ||
+      !ann.anchor?.exact_quote
+    ) {
+      errors.push(`Ancrage invalide sur l'annotation système ${ann.id}.`);
     }
     const badTerms = [
       ...findForbiddenCatchallTerms(ann.short_justification ?? ""),
@@ -332,18 +420,18 @@ export function validateImportedBundle(raw: unknown): ValidationResult {
     }
   }
 
-  for (const ph of bundle.personal_highlights) {
+  for (const ph of input.personal_highlights) {
     if (sysIds.has(ph.id)) {
       errors.push(`Collision d'identifiant système / personnel : ${ph.id}.`);
     }
   }
-  for (const pn of bundle.personal_notes) {
+  for (const pn of input.personal_notes) {
     if (sysIds.has(pn.id)) {
       errors.push(`Collision d'identifiant système / personnel : ${pn.id}.`);
     }
   }
 
-  for (const ev of bundle.update_events) {
+  for (const ev of input.update_events) {
     if (ev.severity === "evolution_cours" && ev.channel !== "course_card") {
       errors.push(`L'événement ${ev.id} (evolution_cours) doit utiliser le canal course_card.`);
     }
@@ -355,5 +443,7 @@ export function validateImportedBundle(raw: unknown): ValidationResult {
   if (errors.length > 0) {
     return { valid: false, errors };
   }
-  return { valid: true, errors: [], bundle };
+
+  const { bundle, migrated } = migrateBundleToV11(input);
+  return { valid: true, errors: [], migrated, bundle };
 }

@@ -1,16 +1,30 @@
 import { useEffect, useState } from "react";
 import { Navigation } from "./components/Navigation";
 import { ReaderView } from "./components/ReaderView";
+import { SearchModal } from "./components/SearchModal";
 import { syncTargetedSnapshots } from "./domain/archiving";
+import { computeDailyFlashBatch, getTodayDateKey } from "./domain/dailyRotation";
 import {
   exportFullBundleJson,
   exportItemToJson,
   exportItemToMarkdown,
   triggerFileDownload,
 } from "./domain/exportImport";
+import {
+  mergeEditorialFeed,
+  type EditorialFeedPayload,
+  type MergeSummary,
+} from "./domain/mergeEditorial";
+import {
+  buildDraftCourseFromProposal,
+  buildDraftDossierFromProposal,
+  type OnlineProposal,
+} from "./domain/search";
 import type {
   ActiveTab,
+  DailyFlashState,
   DrawerKind,
+  FocusPriority,
   LessonStatus,
   LumenBundle,
   LumenItem,
@@ -21,11 +35,7 @@ import type {
   UserItemState,
 } from "./domain/types";
 import {
-  mergeEditorialFeed,
-  type EditorialFeedPayload,
-  type MergeSummary,
-} from "./domain/mergeEditorial";
-import {
+  APP_SCHEMA_VERSION,
   addPersonalHighlight,
   deletePersonalHighlight,
   deletePersonalNote,
@@ -33,10 +43,12 @@ import {
   loadAppState,
   resetToSeed,
   saveCourseEnrollment,
+  saveDailyFlashState,
   saveEditorialMerge,
   savePersonalNote,
   savePolePreference,
   saveSourceSnapshots,
+  saveTopicFocusPriority,
   saveUserItemState,
   setThemePreference,
 } from "./storage/db";
@@ -71,7 +83,12 @@ function tabForDrawer(drawer: DrawerKind): ActiveTab {
 
 export function App() {
   const [bundle, setBundle] = useState<LumenBundle | null>(null);
-  const [theme, setTheme] = useState<ThemeMode>("light");
+  const [theme, setTheme] = useState<ThemeMode>("dark");
+  const [schemaVersion, setSchemaVersion] = useState<string>(APP_SCHEMA_VERSION);
+  const [topicFocusOverrides, setTopicFocusOverrides] = useState<Record<string, FocusPriority>>({});
+  const [dailyFlashState, setDailyFlashState] = useState<DailyFlashState | null>(null);
+  const [showAllFlashes, setShowAllFlashes] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<ActiveTab>("flash");
   const [courseViewMode, setCourseViewMode] = useState<"sequence" | "map">("sequence");
   const [openTarget, setOpenTarget] = useState<OpenTarget | null>(null);
@@ -84,6 +101,20 @@ export function App() {
     void loadAppState().then((loaded) => {
       setBundle(loaded.bundle);
       setTheme(loaded.theme);
+      setTopicFocusOverrides(loaded.topicFocusOverrides);
+      setSchemaVersion(loaded.schemaVersion);
+
+      const todayKey = getTodayDateKey();
+      const batch = computeDailyFlashBatch(
+        loaded.bundle,
+        loaded.bundle.digest_flashes,
+        loaded.dailyFlashState,
+        todayKey,
+        3,
+        false,
+      );
+      setDailyFlashState(batch.state);
+      void saveDailyFlashState(batch.state);
     });
   }, []);
 
@@ -115,6 +146,16 @@ export function App() {
       </main>
     );
   }
+
+  const todayKey = getTodayDateKey();
+  const dailyBatch = computeDailyFlashBatch(
+    bundle,
+    bundle.digest_flashes,
+    dailyFlashState,
+    todayKey,
+    3,
+    false,
+  );
 
   const criticalUpdateCount = bundle.update_events.filter(
     (ev) => ev.channel === "updates_tab",
@@ -190,6 +231,66 @@ export function App() {
     const next: ThemeMode = theme === "light" ? "dark" : "light";
     setTheme(next);
     await setThemePreference(next);
+  }
+
+  async function handleRenewDailyBatch() {
+    if (!bundle) return;
+    const next = computeDailyFlashBatch(
+      bundle,
+      bundle.digest_flashes,
+      dailyFlashState,
+      todayKey,
+      3,
+      true,
+    );
+    setDailyFlashState(next.state);
+    setShowAllFlashes(false);
+    await saveDailyFlashState(next.state);
+    setToast(
+      `Lot du jour renouvelé (${next.protectedIds.length} fiche(s) protégée(s) conservée(s)).`,
+    );
+  }
+
+  async function handleSetTopicFocus(topicId: string, priority: FocusPriority) {
+    const next = { ...topicFocusOverrides, [topicId]: priority };
+    setTopicFocusOverrides(next);
+    await saveTopicFocusPriority(topicId, priority);
+    setToast("Priorité de thème enregistrée dans lumen_v1.");
+  }
+
+  async function handleAddDraftFromProposal(proposal: OnlineProposal) {
+    if (!bundle) return;
+    const defaultPole = bundle.topics.find((t) => t.is_pole)?.id ?? "topic-ecologie";
+
+    if (proposal.kind === "course_outline") {
+      const { course, lesson, source } = buildDraftCourseFromProposal(
+        proposal,
+        defaultPole,
+        bundle.sources.slice(0, 3).map((s) => s.id),
+      );
+      const nextBundle: LumenBundle = {
+        ...bundle,
+        sources: source ? [...bundle.sources, source] : bundle.sources,
+        courses: [course, ...bundle.courses],
+        course_lessons: [lesson, ...bundle.course_lessons],
+      };
+      await saveEditorialMerge(nextBundle);
+      setBundle(nextBundle);
+      setActiveTab("cours");
+      setToast("Brouillon de parcours ai_grounded ajouté (non vérifié).");
+      return;
+    }
+
+    const { dossier, source } = buildDraftDossierFromProposal(proposal, defaultPole);
+    const nextBundle: LumenBundle = {
+      ...bundle,
+      sources: [...bundle.sources, source],
+      long_dossiers: [dossier, ...bundle.long_dossiers],
+    };
+    await saveEditorialMerge(nextBundle);
+    setBundle(nextBundle);
+    handleOpenItem("dossier_long", dossier.id);
+    setToast("Piste de dossier ajoutée (contrôle textuel non effectué).");
   }
 
   async function handleCreatePersonalAnnotation(
@@ -303,7 +404,11 @@ export function App() {
       user_course_enrollments: nextEnrollments,
     });
     setBundle(synced);
-    setToast(nextEnrollment.is_followed ? "Parcours suivi (archivage ciblé actif)." : "Suivi du parcours désactivé.");
+    setToast(
+      nextEnrollment.is_followed
+        ? "Parcours suivi (archivage ciblé actif)."
+        : "Suivi du parcours désactivé.",
+    );
   }
 
   async function handleTogglePolePreprints(poleId: string, show: boolean) {
@@ -322,7 +427,7 @@ export function App() {
     await importFullBundle(nextBundle);
     setBundle(nextBundle);
     setOpenTarget(null);
-    setToast("Données importées localement.");
+    setToast("Données importées localement (schéma v1.1.0).");
   }
 
   async function handleMergeEditorialFeed(
@@ -334,6 +439,17 @@ export function App() {
     const { bundle: merged, summary } = mergeEditorialFeed(bundle, feed);
     await saveEditorialMerge(merged);
     setBundle(merged);
+    // Mettre en avant les nouvelles fiches du lot fusionné sans écraser les protégées
+    const nextBatch = computeDailyFlashBatch(
+      merged,
+      merged.digest_flashes,
+      dailyFlashState,
+      todayKey,
+      Math.max(3, merged.digest_flashes.length),
+      false,
+    );
+    setDailyFlashState(nextBatch.state);
+    void saveDailyFlashState(nextBatch.state);
     setToast("Lot éditorial fusionné (données personnelles préservées).");
     return summary;
   }
@@ -341,8 +457,11 @@ export function App() {
   async function handleResetSeed() {
     const fresh = await resetToSeed();
     setBundle(fresh);
+    setTopicFocusOverrides({});
+    setDailyFlashState(null);
+    setShowAllFlashes(false);
     setOpenTarget(null);
-    setToast("Données témoins restaurées.");
+    setToast("Données témoins v1.1 restaurées.");
   }
 
   const openItem = findOpenItem();
@@ -352,9 +471,10 @@ export function App() {
       <Navigation
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
+        onOpenSearch={() => setSearchOpen(true)}
         criticalUpdateCount={criticalUpdateCount}
         theme={theme}
-        onToggleTheme={handleToggleTheme}
+        onToggleTheme={() => void handleToggleTheme()}
         isOnline={isOnline}
       />
 
@@ -374,7 +494,9 @@ export function App() {
               void upsertItemState(openItem.drawer, openItem.id, (cur) => ({
                 ...cur,
                 needs_review: !cur.needs_review,
-                light_reminder_dismissed_at: !cur.needs_review ? null : cur.light_reminder_dismissed_at,
+                light_reminder_dismissed_at: !cur.needs_review
+                  ? null
+                  : cur.light_reminder_dismissed_at,
               }))
             }
             onDismissReminder={() =>
@@ -430,16 +552,25 @@ export function App() {
         ) : activeTab === "flash" ? (
           <DigestFlashView
             bundle={bundle}
+            visibleFlashes={dailyBatch.visibleFlashes}
+            protectedIds={dailyBatch.protectedIds}
+            hiddenCount={dailyBatch.hiddenCount}
+            dateKey={todayKey}
+            showAll={showAllFlashes}
+            onShowAllToggle={() => setShowAllFlashes((prev) => !prev)}
+            onRenewBatch={() => void handleRenewDailyBatch()}
             onOpenItem={(id) => handleOpenItem("digest_flash", id)}
           />
         ) : activeTab === "dossiers" ? (
           <DossiersView
             bundle={bundle}
+            topicFocusOverrides={topicFocusOverrides}
             onOpenItem={(id) => handleOpenItem("dossier_long", id)}
           />
         ) : activeTab === "cours" ? (
           <CoursesView
             bundle={bundle}
+            topicFocusOverrides={topicFocusOverrides}
             viewMode={courseViewMode}
             onChangeViewMode={setCourseViewMode}
             onOpenLesson={(id) => handleOpenItem("parcours_cours", id)}
@@ -450,13 +581,18 @@ export function App() {
         ) : (
           <LibrarySettingsView
             bundle={bundle}
+            schemaVersion={schemaVersion}
+            topicFocusOverrides={topicFocusOverrides}
+            onSetTopicFocus={(topicId, priority) =>
+              void handleSetTopicFocus(topicId, priority)
+            }
             onTogglePolePreprints={(poleId, show) =>
               void handleTogglePolePreprints(poleId, show)
             }
             onExportFullJson={() => {
               triggerFileDownload(
                 exportFullBundleJson(bundle),
-                "lumen-backup-v1.json",
+                "lumen-backup-v1.1.json",
                 "application/json",
               );
               setToast("Sauvegarde JSON complète téléchargée.");
@@ -468,6 +604,15 @@ export function App() {
           />
         )}
       </main>
+
+      <SearchModal
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        bundle={bundle}
+        isOnline={isOnline}
+        onOpenItem={handleOpenItem}
+        onAddDraftFromProposal={(prop) => void handleAddDraftFromProposal(prop)}
+      />
 
       {toast && (
         <div className="toast" role="status" aria-live="polite">

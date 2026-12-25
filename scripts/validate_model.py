@@ -73,6 +73,8 @@ CORRECTION_STATUSES = {"aucun", "erratum", "correction_majeure", "retractation"}
 ANNOTATION_CATEGORIES = {"fait_conteste", "cadre_manquant", "cadrage_rhetorique"}
 MISSING_DIMENSIONS = {"perimetre", "echantillon", "periode", "methode"}
 FRAMING_DIMENSIONS = {"angle", "echelle", "periode"}
+FOCUS_PRIORITIES = {"prioritaire", "normal", "pause"}
+SYNTHESIS_MODES = {"ai_grounded"}
 FORBIDDEN_VERDICT_FIELDS = {"winner", "is_true", "verdict", "preferred_position"}
 FORBIDDEN_CATCHALL_TERMS = {
     "tendancieux",
@@ -249,6 +251,8 @@ def validate_bundle(bundle: dict[str, Any]) -> list[str]:
             errors.append(f"[{tid}] Un pôle racine (is_pole=true) doit avoir parent_id=null.")
         if not topic["is_pole"] and topic["parent_id"] not in topics:
             errors.append(f"[{tid}] parent_id inconnu pour sous-thème : {topic['parent_id']!r}.")
+        if "focusPriority" in topic and topic["focusPriority"] not in FOCUS_PRIORITIES:
+            errors.append(f"[{tid}] focusPriority invalide : {topic['focusPriority']!r}.")
 
     for pref in bundle["pole_preferences"]:
         pole = topics.get(pref["pole_id"])
@@ -338,6 +342,11 @@ def validate_bundle(bundle: dict[str, Any]) -> list[str]:
         cid = course["id"]
         if "temporal_maturity" in course:
             errors.append(f"[{cid}] 'temporal_maturity' est strictement interdit sur Course.")
+        if course.get("synthesis_mode") not in SYNTHESIS_MODES:
+            errors.append(f"[{cid}] Course exige synthesis_mode='ai_grounded'.")
+        for sid in course.get("reference_source_ids", []):
+            if sid not in source_ids:
+                errors.append(f"[{cid}] reference_source_ids référence une source inconnue : {sid}.")
         id_card = course.get("identity_card")
         if (
             not isinstance(id_card, dict)
@@ -356,6 +365,15 @@ def validate_bundle(bundle: dict[str, Any]) -> list[str]:
             errors.append(f"[{lid}] drawer doit valoir 'parcours_cours'.")
         if "temporal_maturity" in lesson:
             errors.append(f"[{lid}] 'temporal_maturity' est strictement interdit sur CourseLesson.")
+        if lesson.get("synthesis_mode") not in SYNTHESIS_MODES:
+            errors.append(f"[{lid}] CourseLesson exige synthesis_mode='ai_grounded'.")
+        srefs = lesson.get("source_refs")
+        if not isinstance(srefs, list) or not srefs:
+            errors.append(f"[{lid}] CourseLesson exige source_refs non vide.")
+        else:
+            for sid in srefs:
+                if sid not in source_ids:
+                    errors.append(f"[{lid}] source_refs référence une source inconnue : {sid}.")
         if lesson.get("course_id") not in courses:
             errors.append(f"[{lid}] course_id inconnu : {lesson.get('course_id')!r}.")
         else:
@@ -657,6 +675,14 @@ def run_negative_tests(base_bundle: dict[str, Any]) -> list[str]:
         lambda b: b["digest_flashes"][0].pop("limits_box"),
         "limits_box obligatoire manquant",
     )
+    expect_rejected(
+        "synthesis_mode et source_refs obligatoires sur CourseLesson",
+        lambda b: (
+            b["course_lessons"][0].pop("synthesis_mode"),
+            b["course_lessons"][0].__setitem__("source_refs", []),
+        ),
+        "synthesis_mode='ai_grounded'",
+    )
 
     return failures
 
@@ -693,7 +719,7 @@ def main() -> int:
             for fail in failures:
                 print(f"  - {fail}")
             return 1
-        print("[OK] Tous les tests négatifs (7/7) ont été rejetés comme attendu.")
+        print("[OK] Tous les tests négatifs (8/8) ont été rejetés comme attendu.")
 
     return 0
 

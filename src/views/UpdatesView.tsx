@@ -26,7 +26,7 @@ export function UpdatesView({ bundle, onOpenItem }: UpdatesViewProps) {
   }
 
   return (
-    <section aria-labelledby="updates-title">
+    <section className="view-stack" aria-labelledby="updates-title">
       <header className="page-header">
         <div className="page-header-row">
           <h1 id="updates-title" className="page-title">

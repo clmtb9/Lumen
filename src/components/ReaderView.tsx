@@ -218,12 +218,31 @@ export function ReaderView({
           {item.drawer !== "parcours_cours" && (
             <TemporalMaturityBadge maturity={item.temporal_maturity} />
           )}
-          {item.drawer === "parcours_cours" && itemState?.lesson_status && (
-            <span className={`badge-tag status-${itemState.lesson_status}`}>
-              {LESSON_STATUS_LABELS[itemState.lesson_status]}
-            </span>
+          {item.drawer === "parcours_cours" && (
+            <>
+              <span className="badge-tag is-grounded">
+                Synthèse IA sourcée (ai_grounded)
+              </span>
+              {itemState?.lesson_status && (
+                <span className={`badge-tag status-${itemState.lesson_status}`}>
+                  {LESSON_STATUS_LABELS[itemState.lesson_status]}
+                </span>
+              )}
+            </>
           )}
         </div>
+
+        {item.drawer === "parcours_cours" && item.source_refs.length > 0 && (
+          <div className="subtle-note">
+            <strong>Sources de référence du chapitre :</strong>{" "}
+            {item.source_refs
+              .map((sid) => {
+                const src = sourcesById.get(sid);
+                return src ? `${src.source_name} (${src.doi_or_id})` : sid;
+              })
+              .join(" · ")}
+          </div>
+        )}
 
         {item.drawer === "dossier_long" && (
           <p className="card-scope">

@@ -3,7 +3,7 @@ import { Bookmark, Highlighter } from "lucide-react";
 import {
   ANNOTATION_CATEGORY_LABELS,
   PERSONAL_COLOR_LABELS,
-  segmentParagraphText,
+  segmentParagraphTextWithFallback,
 } from "../domain/highlights";
 import type {
   ContentParagraph,
@@ -48,7 +48,7 @@ export function AnnotatedParagraph({
   const [noteBody, setNoteBody] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
 
-  const segments = segmentParagraphText(
+  const { segments, detachedSystem, detachedPersonal } = segmentParagraphTextWithFallback(
     paragraph.text,
     visibleSystemAnnotations,
     personalHighlights,
@@ -137,6 +137,28 @@ export function AnnotatedParagraph({
           return <span key={`${seg.start}-${seg.end}`}>{seg.text}</span>;
         })}
       </p>
+
+      {(detachedSystem.length > 0 || detachedPersonal.length > 0) && (
+        <div className="detached-notice" role="status">
+          <strong>Ancrage décalé après mise à jour du texte</strong>
+          {detachedSystem.map((ann) => (
+            <button
+              key={ann.id}
+              type="button"
+              className="btn btn-sm btn-ghost"
+              style={{ alignSelf: "flex-start", paddingLeft: 0 }}
+              onClick={() => onClickSystemAnnotation(ann)}
+            >
+              [{ANNOTATION_CATEGORY_LABELS[ann.category]}] « {ann.anchor.exact_quote} »
+            </button>
+          ))}
+          {detachedPersonal.map((ph) => (
+            <span key={ph.id}>
+              [Surlignage perso · {PERSONAL_COLOR_LABELS[ph.color]}] « {ph.anchor.exact_quote} »
+            </span>
+          ))}
+        </div>
+      )}
 
       <div className="paragraph-actions">
         {isBookmark && (

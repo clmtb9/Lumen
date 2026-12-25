@@ -6,15 +6,19 @@ Elle ne promet jamais une « vérité absolue » : son objectif est la **traçab
 
 ## Statut actuel
 
-**Prototype PWA V1 — Local-first (React + TypeScript + Vite + IndexedDB)**
+**Lumen v1.1 — Local-first hybride & Design System monochrome `@laruche` (React + TypeScript + Vite + IndexedDB)**
 
-- **3 tiroirs distincts** : *Digest flash* (3–5 min, maturité temporelle active, `Cadrage rhétorique` masqué par défaut), *Dossiers longs* (reprise exacte au paragraphe, barre locale, conflits en parallèle), *Parcours de cours* (fiche d'identité, vue séquencée + carte/arbre libre, prérequis conseillés non bloquants, **sans** maturité temporelle).
-- **Double lecture des badges** : nature du document et état de contrôle strictement séparés.
-- **Encart permanent « Limites & contre-arguments »** : 2 lignes max par défaut avec bouton *« Tout déplier »*.
-- **Contrat des 3 surlignages** (`fait_conteste`, `cadre_manquant`, `cadrage_rhetorique`) et **états vides transparents** verrouillés mot pour mot.
-- **Mode lecture nue** : masque **uniquement** les surlignages système ; les surlignages et notes personnels restent visibles.
-- **Rappel léger Couche 3** : dédié à la reprise/relecture sur les éléments **« À revoir »** (ignorable en 1 clic) ; bandeau dédié pour les prépublications/sujets controversés (Option B par pôle).
-- **Local-first pur** : persistance IndexedDB (`lumen_v1`), précaching hors-ligne via `vite-plugin-pwa`, import/export ouvert JSON et Markdown séparant strictement les annotations système des notes personnelles.
+- **3 tiroirs distincts** :
+  - *Digest flash* (3–5 min, lot quotidien renouvelable via **« Renouveler le lot du jour »** sans écraser les fiches sauvegardées/annotées/à revoir, maturité temporelle active, `Cadrage rhétorique` masqué par défaut).
+  - *Dossiers longs* (reprise exacte au paragraphe, barre locale, conflits en parallèle, pilotés par `focusPriority`).
+  - *Parcours de cours* (`synthesis_mode: 'ai_grounded'` avec `source_refs` par chapitre, fiche d'identité, vue séquencée + carte/arbre libre, prérequis conseillés non bloquants, **sans** maturité temporelle).
+- **Pilotage des thèmes (`focusPriority`)** : `prioritaire` | `normal` | `pause` sur chaque pôle et sous-thème dans IndexedDB (`lumen_v1`, migration douce `schemaVersion: '1.1.0'`).
+- **Recherche transversale à 2 niveaux** : locale instantanée (hors-ligne, IndexedDB) + exploration en ligne à la demande (**« Explorer ce sujet »**, CrossRef public) avec distinction visuelle explicite.
+- **Double lecture des badges & encart permanent « Limites & contre-arguments »** : 2 lignes max par défaut + *« Tout déplier »*.
+- **Contrat des 3 surlignages & robustesse** : `fait_conteste`, `cadre_manquant`, `cadrage_rhetorique`, états vides verrouillés mot pour mot, repli gracieux si un ancrage se décale après mise à jour de texte.
+- **Mode lecture nue** : masque **uniquement** les surlignages système ; surlignages et notes personnels restent visibles.
+- **UI monochrome `@laruche`** : double thème (sombre par défaut `#0E0E10` / `#18181B`, clair `#F6F6F7` / `#FFFFFF`), `Inter`, `tabular-nums`, conteneur `760px`, rayons squircle (`24px`/`20px`/`16px`/`14px`/`12px`).
+- **Déployée sur GitHub Pages** via GitHub Actions : https://clmtb9.github.io/Lumen/
 
 ## Commandes
 
