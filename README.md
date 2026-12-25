@@ -6,29 +6,34 @@ Elle ne promet jamais une « vérité absolue » : son objectif est la **traçab
 
 ## Statut actuel
 
-**Phase 1 — Contrat de vérification & modèle conceptuel de données (v1)**
+**Prototype PWA V1 — Local-first (React + TypeScript + Vite + IndexedDB)**
 
-- Les 3 tiroirs distincts (`digest_flash`, `dossier_long`, `parcours_cours`) sont modélisés avec leurs invariants propres.
-- Le contrat des 3 surlignages automatiques (`fait_conteste`, `cadre_manquant`, `cadrage_rhetorique`) et des états vides transparents est verrouillé.
-- Le schéma JSON Draft 2020-12, un jeu témoin réaliste et un validateur Python (bibliothèque standard, sans dépendance externe) sont en place.
-- Le prototype PWA V1 sera construit après arbitrage des quelques points ouverts documentés dans [docs/modele_donnees.md](docs/modele_donnees.md).
+- **3 tiroirs distincts** : *Digest flash* (3–5 min, maturité temporelle active, `Cadrage rhétorique` masqué par défaut), *Dossiers longs* (reprise exacte au paragraphe, barre locale, conflits en parallèle), *Parcours de cours* (fiche d'identité, vue séquencée + carte/arbre libre, prérequis conseillés non bloquants, **sans** maturité temporelle).
+- **Double lecture des badges** : nature du document et état de contrôle strictement séparés.
+- **Encart permanent « Limites & contre-arguments »** : 2 lignes max par défaut avec bouton *« Tout déplier »*.
+- **Contrat des 3 surlignages** (`fait_conteste`, `cadre_manquant`, `cadrage_rhetorique`) et **états vides transparents** verrouillés mot pour mot.
+- **Mode lecture nue** : masque **uniquement** les surlignages système ; les surlignages et notes personnels restent visibles.
+- **Rappel léger Couche 3** : dédié à la reprise/relecture sur les éléments **« À revoir »** (ignorable en 1 clic) ; bandeau dédié pour les prépublications/sujets controversés (Option B par pôle).
+- **Local-first pur** : persistance IndexedDB (`lumen_v1`), précaching hors-ligne via `vite-plugin-pwa`, import/export ouvert JSON et Markdown séparant strictement les annotations système des notes personnelles.
+
+## Commandes
+
+```bash
+npm install                # Installer les dépendances
+npm run dev                # Serveur de développement Vite
+npm run test               # Tests unitaires Vitest
+npm run build              # Vérification TypeScript + build Vite + Service Worker PWA
+npm run preview            # Prévisualiser le build de production
+npm run validate:model     # Valider le JSON Schema, sample_bundle.json et les tests négatifs
+```
 
 ## Arborescence
 
-- [AGENT.md](AGENT.md) — Directives éditoriales, produit et techniques pour l'agent Lumen.
-- [cahier_des_charges_lumen.md](cahier_des_charges_lumen.md) — Cahier des charges fonctionnel consolidé (Blocs A, B, C, D).
-- [docs/contrat_surlignages.md](docs/contrat_surlignages.md) — Contrat normatif des 3 catégories de surlignages automatiques, interdictions et états vides.
-- [docs/modele_donnees.md](docs/modele_donnees.md) — Modèle conceptuel des données v1, diagramme ER, contrat d'export JSON/Markdown et arbitrages ouverts.
-- [schema/lumen.schema.json](schema/lumen.schema.json) — JSON Schema Draft 2020-12 des entités Lumen v1.
-- [schema/examples/sample_bundle.json](schema/examples/sample_bundle.json) — Jeu de données témoin couvrant les 3 tiroirs, les états vides, un conflit de sources et les 3 canaux de mise à jour.
-- [scripts/validate_model.py](scripts/validate_model.py) — Validateur des invariants métier avec tests négatifs intégrés.
-
-## Vérification
-
-Depuis la racine du dépôt (Python 3.12+, bibliothèque standard uniquement) :
-
-```bash
-python3 scripts/validate_model.py --run-tests
-```
-
-Cette commande vérifie la validité structurelle du schéma JSON, contrôle tous les invariants métier sur `schema/examples/sample_bundle.json`, puis exécute une suite de tests négatifs confirmant que les violations critiques sont rejetées.
+- [AGENT.md](AGENT.md) — Directives éditoriales, produit et techniques.
+- [cahier_des_charges_lumen.md](cahier_des_charges_lumen.md) — Cahier des charges fonctionnel consolidé.
+- [docs/contrat_surlignages.md](docs/contrat_surlignages.md) — Contrat normatif des 3 surlignages automatiques et des états vides.
+- [docs/modele_donnees.md](docs/modele_donnees.md) — Modèle conceptuel des données v1, arbitrages V1 validés et contrat d'export.
+- [schema/lumen.schema.json](schema/lumen.schema.json) — JSON Schema Draft 2020-12.
+- [schema/examples/sample_bundle.json](schema/examples/sample_bundle.json) — Jeu témoin unique (également chargé au premier lancement de la PWA).
+- [scripts/validate_model.py](scripts/validate_model.py) — Validateur Python stdlib avec tests négatifs.
+- `src/` — Application React/TypeScript (domaine, stockage IndexedDB, design system Vanilla CSS, composants et vues).

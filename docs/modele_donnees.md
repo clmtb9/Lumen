@@ -273,10 +273,10 @@ Conforme intégralement à [`docs/contrat_surlignages.md`](contrat_surlignages.m
 - **`PersonalHighlight`** : `id`, `target_drawer`, `target_id`, `anchor` (`paragraph_id`, `exact_quote`, `start_offset`, `end_offset`), `color` (`sable | sauge | ardoise | ambre`), `created_at`, `updated_at`.
 - **`PersonalNote`** : `id`, `target_drawer`, `target_id`, `highlight_id` (`string | null`), `body_markdown`, `created_at`, `updated_at`.
 - **`UserItemState`** :
-  - `target_drawer`, `target_id`, `is_saved` (`boolean`).
+  - `target_drawer`, `target_id`, `is_saved` (`boolean`), `needs_review` (`boolean`, optionnel / défaut `false` : permet de marquer un *Digest flash* ou un *Dossier long* « À revoir »).
   - `reading_progress` (pour `dossier_long`, sinon `null`) : `{ chapter_id, paragraph_id, local_progress_ratio }` avec `0.0 <= local_progress_ratio <= 1.0`.
   - `lesson_status` (pour `parcours_cours`, sinon `null`) : `non_commence | en_cours | termine | a_revoir`.
-  - `light_reminder_dismissed_at` (`date-time | null`) : trace de l'ignorance en 1 clic du rappel léger Couche 3 (jamais bloquant).
+  - `light_reminder_dismissed_at` (`date-time | null`) : trace de l'ignorance en 1 clic du rappel léger Couche 3 dédié aux éléments « À revoir » (jamais bloquant).
 - **`UserCourseEnrollment`** : `course_id`, `is_followed`, `enrolled_at`.
 
 ---
@@ -356,9 +356,9 @@ Les deux couches restent explicitement séparées à la racine :
 
 ---
 
-## 9. Zones grises & arbitrages ouverts avant la PWA V1
+## 9. Arbitrages V1 validés
 
-1. **Portée du *Mode lecture nue* :** masquer uniquement les surlignages automatiques (`SystemAnnotation`, recommandé) ou proposer aussi une bascule secondaire pour masquer les surlignages personnels ?
-2. **Rappel léger Couche 3 (ignorable en 1 clic) :** préciser le contenu par défaut (rappel de reprise/relecture sur *à revoir*, ou rappel contextuel de limites méthodologiques sur *prépublication / à chaud*) ?
-3. **Synchronisation légère V1 :** démarrer en local-first pur (IndexedDB + import/export fichier JSON manuel) ou prévoir dès la V1 une cible de synchronisation distante ?
-4. **Stack technique PWA V1 :** confirmer entre React + TypeScript + Vite + PWA/IndexedDB (recommandé pour la maintenabilité et les tests de schéma) ou HTML/CSS/JS natif sans framework.
+1. **Stack technique PWA V1 :** **React + TypeScript + Vite + PWA (`vite-plugin-pwa`) + IndexedDB**, avec styles en CSS natif (Vanilla CSS), tests unitaires Vitest et sans dépendance lourde superflue.
+2. **Portée du *Mode lecture nue* :** masque **uniquement** les surlignages automatiques (`SystemAnnotation`) ; les surlignages et notes personnels restent visibles.
+3. **Rappel léger Couche 3 (ignorable en 1 clic) :** dédié à la **reprise / relecture** sur les éléments marqués **« À revoir »** (`lesson_status === "a_revoir"` ou `needs_review === true`). Les contenus *prépublication* / *à chaud* conservent leur bandeau d'alerte dédié.
+4. **Synchronisation V1 :** **local-first pur** (IndexedDB + import/export JSON et Markdown), sans backend distant dès la V1.

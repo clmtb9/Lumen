@@ -93,7 +93,7 @@ Aucune autre catégorie de surlignage automatique n'est autorisée en v1.
 - Action en 1 clic accessible pendant la lecture dans les 3 tiroirs.
 - Masque **temporairement** tous les surlignages automatiques (`SystemAnnotation`) afin de permettre une lecture fluide et non interrompue.
 - Ne supprime ni ne modifie aucune donnée vérifiée.
-- **Arbitrage ouvert (à confirmer avant la PWA V1) :** par défaut, ce contrat recommande que le *Mode lecture nue* masque **uniquement** les surlignages système tout en conservant visibles les surlignages et notes personnels de l'utilisateur. L'option d'une bascule séparée pour masquer aussi la couche personnelle reste ouverte.
+- **Décision V1 validée :** le *Mode lecture nue* masque **uniquement** les surlignages système (`SystemAnnotation`) et conserve les surlignages et notes personnels de l'utilisateur visibles.
 
 ---
 

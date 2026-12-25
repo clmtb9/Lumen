@@ -17,6 +17,20 @@
       "is_pole": false
     },
     {
+      "id": "topic-sciences",
+      "slug": "sciences-sante",
+      "label": "Sciences & Santé",
+      "parent_id": null,
+      "is_pole": true
+    },
+    {
+      "id": "topic-ia-sante",
+      "slug": "ia-sante",
+      "label": "IA & Santé",
+      "parent_id": "topic-sciences",
+      "is_pole": false
+    },
+    {
       "id": "topic-histoire",
       "slug": "histoire",
       "label": "Histoire",
@@ -37,6 +51,10 @@
       "show_preprints_and_controversies": true
     },
     {
+      "pole_id": "topic-sciences",
+      "show_preprints_and_controversies": true
+    },
+    {
       "pole_id": "topic-histoire",
       "show_preprints_and_controversies": true
     }
@@ -52,6 +70,17 @@
       "url": "https://example.org/rte-bilan-2026-s1",
       "published_at": "2026-09-15",
       "accessed_at": "2026-12-20T09:30:00Z"
+    },
+    {
+      "id": "src-preprint-triage-2026",
+      "doi_or_id": "medRxiv-2026.11.00871",
+      "title": "Retrospective evaluation of emergency triage assistance across three urban hospitals",
+      "source_name": "medRxiv (prépublication)",
+      "document_family": "etude_revue",
+      "document_nature": "signal_precoce",
+      "url": "https://example.org/medrxiv-triage-2026",
+      "published_at": "2026-11-28",
+      "accessed_at": "2026-12-24T11:00:00Z"
     },
     {
       "id": "src-meta-stockage-2025",
@@ -85,6 +114,17 @@
       "url": "https://example.org/manuel-critique-sources",
       "published_at": "2024-03-01",
       "accessed_at": "2026-12-18T14:00:00Z"
+    },
+    {
+      "id": "src-archives-1847",
+      "doi_or_id": "AD-1847-R32",
+      "title": "Rôles fiscaux et registres de population cantonaux (1845–1850)",
+      "source_name": "Archives départementales numérisées",
+      "document_family": "texte_institutionnel",
+      "document_nature": "source_primaire_institutionnelle",
+      "url": "https://example.org/archives-cantonales-1847",
+      "published_at": "1851-01-12",
+      "accessed_at": "2026-12-18T14:30:00Z"
     }
   ],
   "source_conflicts": [
@@ -169,6 +209,60 @@
         "src-rte-2026"
       ],
       "conflict_ids": []
+    },
+    {
+      "id": "df-preprint-ia-2026",
+      "drawer": "digest_flash",
+      "title": "Prépublication : gains de triage mesurés dans trois hôpitaux européens",
+      "topic_ids": [
+        "topic-sciences",
+        "topic-ia-sante"
+      ],
+      "estimated_minutes": 3,
+      "temporal_maturity": "a_chaud",
+      "is_preprint_or_controversy": true,
+      "document_nature": {
+        "nature": "signal_precoce",
+        "document_family": "etude_revue"
+      },
+      "verification_state": {
+        "corroboration_status": "source_unique_identifiee",
+        "textual_check_status": "effectue",
+        "unchecked_reason": null,
+        "last_verified_at": "2026-12-24T11:30:00Z",
+        "correction_status": "aucun"
+      },
+      "limits_box": {
+        "compact_summary": "Prépublication non relue par les pairs, testée uniquement de manière rétrospective sur trois hôpitaux.",
+        "items": [
+          {
+            "kind": "limite_methodologique",
+            "summary": "Aucune évaluation prospective en conditions réelles ni groupe témoin randomisé n'a encore été publié.",
+            "source_ids": [
+              "src-preprint-triage-2026"
+            ]
+          },
+          {
+            "kind": "zone_grise",
+            "summary": "La généralisation vers des établissements ruraux ou moins numérisés reste inconnue.",
+            "source_ids": []
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "id": "p-df2-01",
+          "text": "Une prépublication mise en ligne sans relecture par les pairs rapporte une réduction du temps de triage aux urgences de 19 % grâce à un modèle d'aide à la décision."
+        },
+        {
+          "id": "p-df2-02",
+          "text": "Les auteurs reconnaissent que l'outil n'a été testé qu'en conditions rétrospectives sur trois établissements urbains dotés de dossiers informatisés homogènes."
+        }
+      ],
+      "source_ids": [
+        "src-preprint-triage-2026"
+      ],
+      "conflict_ids": []
     }
   ],
   "long_dossiers": [
@@ -223,6 +317,10 @@
             {
               "id": "p-dl1-01",
               "text": "Entre 2010 et 2025, la part des énergies décarbonées dans le mix électrique européen a progressé sous l'effet combiné du solaire, de l'éolien et de la disponibilité nucléaire."
+            },
+            {
+              "id": "p-dl1-02",
+              "text": "Cette évolution masque toutefois des disparités nationales marquées, liées à la géographie hydraulique, aux choix industriels et aux interconnexions transfrontalières."
             }
           ]
         },
@@ -232,8 +330,27 @@
           "title": "Économie du stockage 4 h",
           "paragraphs": [
             {
-              "id": "p-dl1-02",
+              "id": "p-dl1-03",
               "text": "L'évaluation du coût complet du stockage stationnaire sur quatre heures reste fortement dépendante du taux d'actualisation et du prix de référence des batteries."
+            },
+            {
+              "id": "p-dl1-04",
+              "text": "Dans plusieurs scénarios prospectifs, le déploiement des batteries promet d'éliminer rapidement et sans douleur l'essentiel des pointes hivernales."
+            }
+          ]
+        },
+        {
+          "id": "ch-dl1-03",
+          "order": 3,
+          "title": "Raccordement et cadres tarifaires",
+          "paragraphs": [
+            {
+              "id": "p-dl1-05",
+              "text": "Les régulateurs insistent enfin sur les coûts indirects de raccordement et sur le temps nécessaire à la modernisation des postes de transformation locaux."
+            },
+            {
+              "id": "p-dl1-06",
+              "text": "L'intégration effective du stockage dépend autant du cadre tarifaire que des courbes de baisse des coûts industriels observées en laboratoire."
             }
           ]
         }
@@ -265,7 +382,8 @@
       },
       "lesson_ids": [
         "lesson-hist-01",
-        "lesson-hist-02"
+        "lesson-hist-02",
+        "lesson-hist-03"
       ]
     }
   ],
@@ -307,6 +425,10 @@
         {
           "id": "p-ls1-01",
           "text": "La critique interne d'une source primaire examine sa date de production, son auteur, son support matériel et la cohérence de son lexique avec la période étudiée."
+        },
+        {
+          "id": "p-ls1-02",
+          "text": "Elle ne vise pas à disqualifier un témoignage, mais à préciser ce que le document peut établir de manière fiable et ce qu'il laisse hors de son champ."
         }
       ],
       "source_ids": [
@@ -359,9 +481,70 @@
         {
           "id": "p-ls2-01",
           "text": "En histoire économique du XIXe siècle, la comparaison des séries de prix régionales suppose de contrôler les changements de monnaie, de mesure et de fiscalité locale."
+        },
+        {
+          "id": "p-ls2-02",
+          "text": "Sans cette harmonisation préalable, une rupture apparente dans les courbes peut traduire une simple réforme métrologique plutôt qu'une crise frumentaire."
         }
       ],
       "source_ids": [
+        "src-manuel-hist-2024"
+      ],
+      "conflict_ids": []
+    },
+    {
+      "id": "lesson-hist-03",
+      "drawer": "parcours_cours",
+      "course_id": "course-methode-hist",
+      "sequence_order": 3,
+      "title": "Croiser archives fiscales et presse locale",
+      "estimated_minutes": 7,
+      "recommended_prerequisite_ids": [
+        "lesson-hist-01",
+        "lesson-hist-02"
+      ],
+      "chapter_framing_note": {
+        "changed_dimensions": [
+          "angle"
+        ],
+        "note": "Changement d'angle : mise en regard de sources administratives sérielles et de récits de presse."
+      },
+      "is_preprint_or_controversy": false,
+      "document_nature": {
+        "nature": "source_primaire_institutionnelle",
+        "document_family": "archive_cours"
+      },
+      "verification_state": {
+        "corroboration_status": "recoupe_multi_sources",
+        "textual_check_status": "effectue",
+        "unchecked_reason": null,
+        "last_verified_at": "2026-12-23T15:00:00Z",
+        "correction_status": "aucun"
+      },
+      "limits_box": {
+        "compact_summary": "Les rôles fiscaux sous-estiment parfois les populations mobiles et les foyers non imposables.",
+        "items": [
+          {
+            "kind": "limite_methodologique",
+            "summary": "Les registres d'impôts reflètent avant tout les ménages domiciliés et solvables.",
+            "source_ids": [
+              "src-archives-1847"
+            ]
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "id": "p-ls3-01",
+          "text": "Selon plusieurs chroniques locales largement reprises, la hausse de 1847 aurait provoqué un exode total des campagnes vers les bourgs voisins."
+        },
+        {
+          "id": "p-ls3-02",
+          "text": "Le croisement des rôles fiscaux et des registres de population permet de distinguer les migrations saisonnières des départs durables, bien plus limités en volume."
+        }
+      ],
+      "source_ids": [
+        "src-archives-1847",
         "src-manuel-hist-2024"
       ],
       "conflict_ids": []
@@ -420,6 +603,93 @@
       "is_isolated_word_exception": false,
       "exception_rationale": null,
       "rhetorical_pattern": "superlatif_prospectif"
+    },
+    {
+      "id": "sys-ann-004",
+      "target_drawer": "digest_flash",
+      "target_id": "df-preprint-ia-2026",
+      "anchor": {
+        "paragraph_id": "p-df2-01",
+        "exact_quote": "réduction du temps de triage aux urgences de 19 %",
+        "start_offset": 75,
+        "end_offset": 124
+      },
+      "category": "cadre_manquant",
+      "short_justification": "Résultat issu d'une évaluation rétrospective sans précision de la taille de l'échantillon ni du protocole de comparaison.",
+      "is_isolated_word_exception": false,
+      "exception_rationale": null,
+      "missing_dimensions": [
+        "echantillon",
+        "methode"
+      ]
+    },
+    {
+      "id": "sys-ann-005",
+      "target_drawer": "dossier_long",
+      "target_id": "dl-mix-europe-2026",
+      "anchor": {
+        "paragraph_id": "p-dl1-03",
+        "exact_quote": "coût complet du stockage stationnaire sur quatre heures",
+        "start_offset": 16,
+        "end_offset": 71
+      },
+      "category": "cadre_manquant",
+      "short_justification": "Le périmètre de raccordement réseau (inclus ou exclu selon les études) n'est pas rappelé dans cette phrase.",
+      "is_isolated_word_exception": false,
+      "exception_rationale": null,
+      "missing_dimensions": [
+        "perimetre"
+      ]
+    },
+    {
+      "id": "sys-ann-006",
+      "target_drawer": "dossier_long",
+      "target_id": "dl-mix-europe-2026",
+      "anchor": {
+        "paragraph_id": "p-dl1-04",
+        "exact_quote": "éliminer rapidement et sans douleur",
+        "start_offset": 76,
+        "end_offset": 111
+      },
+      "category": "cadrage_rhetorique",
+      "short_justification": "Tournure prescriptive et rassurante qui atténue les contraintes d'investissement et de réseau.",
+      "is_isolated_word_exception": false,
+      "exception_rationale": null,
+      "rhetorical_pattern": "euphemisation_des_contraintes"
+    },
+    {
+      "id": "sys-ann-007",
+      "target_drawer": "parcours_cours",
+      "target_id": "lesson-hist-03",
+      "anchor": {
+        "paragraph_id": "p-ls3-01",
+        "exact_quote": "exode total des campagnes",
+        "start_offset": 92,
+        "end_offset": 117
+      },
+      "category": "cadrage_rhetorique",
+      "short_justification": "Hyperbole issue des chroniques locales qui généralise un mouvement migratoire partiel.",
+      "is_isolated_word_exception": false,
+      "exception_rationale": null,
+      "rhetorical_pattern": "hyperbole_chronique"
+    },
+    {
+      "id": "sys-ann-008",
+      "target_drawer": "parcours_cours",
+      "target_id": "lesson-hist-03",
+      "anchor": {
+        "paragraph_id": "p-ls3-01",
+        "exact_quote": "un exode total",
+        "start_offset": 89,
+        "end_offset": 103
+      },
+      "category": "fait_conteste",
+      "short_justification": "Les rôles fiscaux cantonaux de 1845–1850 documentent surtout des déplacements saisonniers et un solde durable modéré.",
+      "is_isolated_word_exception": false,
+      "exception_rationale": null,
+      "supporting_source_ids": [
+        "src-archives-1847"
+      ]
     }
   ],
   "update_events": [
@@ -464,6 +734,20 @@
       "source_ids": [
         "src-manuel-hist-2024"
       ]
+    },
+    {
+      "id": "upd-004",
+      "target_drawer": "parcours_cours",
+      "target_id": "lesson-hist-03",
+      "course_id": "course-methode-hist",
+      "severity": "evolution_cours",
+      "channel": "course_card",
+      "marks_item": false,
+      "summary": "Nouvelle leçon ajoutée : croiser archives fiscales et presse locale.",
+      "occurred_at": "2026-12-24T16:00:00Z",
+      "source_ids": [
+        "src-archives-1847"
+      ]
     }
   ],
   "personal_highlights": [
@@ -472,7 +756,7 @@
       "target_drawer": "dossier_long",
       "target_id": "dl-mix-europe-2026",
       "anchor": {
-        "paragraph_id": "p-dl1-02",
+        "paragraph_id": "p-dl1-03",
         "exact_quote": "taux d'actualisation",
         "start_offset": 102,
         "end_offset": 122
@@ -498,6 +782,7 @@
       "target_drawer": "digest_flash",
       "target_id": "df-elec-2026",
       "is_saved": true,
+      "needs_review": false,
       "reading_progress": null,
       "lesson_status": null,
       "light_reminder_dismissed_at": "2026-12-24T18:00:00Z"
@@ -506,10 +791,11 @@
       "target_drawer": "dossier_long",
       "target_id": "dl-mix-europe-2026",
       "is_saved": false,
+      "needs_review": false,
       "reading_progress": {
         "chapter_id": "ch-dl1-02",
-        "paragraph_id": "p-dl1-02",
-        "local_progress_ratio": 0.65
+        "paragraph_id": "p-dl1-03",
+        "local_progress_ratio": 0.5
       },
       "lesson_status": null,
       "light_reminder_dismissed_at": null
@@ -518,6 +804,7 @@
       "target_drawer": "parcours_cours",
       "target_id": "lesson-hist-01",
       "is_saved": false,
+      "needs_review": false,
       "reading_progress": null,
       "lesson_status": "termine",
       "light_reminder_dismissed_at": null
@@ -526,8 +813,18 @@
       "target_drawer": "parcours_cours",
       "target_id": "lesson-hist-02",
       "is_saved": false,
+      "needs_review": true,
       "reading_progress": null,
       "lesson_status": "a_revoir",
+      "light_reminder_dismissed_at": null
+    },
+    {
+      "target_drawer": "parcours_cours",
+      "target_id": "lesson-hist-03",
+      "is_saved": false,
+      "needs_review": false,
+      "reading_progress": null,
+      "lesson_status": "en_cours",
       "light_reminder_dismissed_at": null
     }
   ],
@@ -589,6 +886,23 @@
       },
       "availability_status": "disponible",
       "checked_at": "2026-12-19T10:00:00Z"
+    },
+    {
+      "id": "snap-004",
+      "source_id": "src-archives-1847",
+      "target_drawer": "parcours_cours",
+      "target_id": "lesson-hist-03",
+      "trigger_reason": "course_followed",
+      "verified_excerpt": "Les registres cantonaux de 1847 font état d'un recul durable limité, contrastant avec les déplacements saisonniers.",
+      "frozen_metadata": {
+        "doi_or_id": "AD-1847-R32",
+        "title": "Rôles fiscaux et registres de population cantonaux (1845–1850)",
+        "source_name": "Archives départementales numérisées",
+        "canonical_url": "https://example.org/archives-cantonales-1847",
+        "accessed_at": "2026-12-18T14:30:00Z"
+      },
+      "availability_status": "indisponible",
+      "checked_at": "2026-12-24T16:15:00Z"
     }
   ]
 }

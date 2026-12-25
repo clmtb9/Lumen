@@ -629,6 +629,7 @@
         "target_drawer": { "$ref": "#/$defs/DrawerKind" },
         "target_id": { "type": "string", "minLength": 1 },
         "is_saved": { "type": "boolean" },
+        "needs_review": { "type": "boolean", "default": false },
         "reading_progress": {
           "oneOf": [{ "$ref": "#/$defs/ReadingProgress" }, { "type": "null" }]
         },
