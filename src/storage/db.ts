@@ -212,6 +212,20 @@ export async function importFullBundle(bundle: LumenBundle): Promise<void> {
   ]);
 }
 
+export async function saveEditorialMerge(bundle: LumenBundle): Promise<void> {
+  if (!canUseIndexedDb()) {
+    memoryState = { bundle: cloneBundle(bundle), theme: memoryState?.theme ?? "light" };
+    return;
+  }
+  const db = await openDb();
+  const editorial = extractEditorialBundle(bundle);
+  await Promise.all([
+    idbPut(db, STORES.editorial, editorial, "current"),
+    idbReplaceAll(db, STORES.polePrefs, bundle.pole_preferences),
+    idbReplaceAll(db, STORES.snapshots, bundle.source_snapshots),
+  ]);
+}
+
 export async function resetToSeed(): Promise<LumenBundle> {
   const cloned = cloneBundle(SEED_BUNDLE);
   await importFullBundle(cloned);

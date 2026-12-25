@@ -1,0 +1,54 @@
+{
+  "id": "df-depeche-rss-2026",
+  "drawer": "digest_flash",
+  "title": "Dépêche syndiquée : nouveau capteur clinique en cours d'évaluation",
+  "topic_ids": ["topic-sciences", "topic-ia-sante"],
+  "estimated_minutes": 3,
+  "temporal_maturity": "a_chaud",
+  "is_preprint_or_controversy": true,
+  "is_truncated": true,
+  "correction_status": "aucun",
+  "document_nature": {
+    "nature": "signal_precoce",
+    "document_family": "presse_recoupee"
+  },
+  "raw_text": "Une équipe universitaire annonce des résultats préliminaires prometteurs sur un capteur portable de suivi respiratoire…",
+  "limits_box": {
+    "compact_summary": "Texte tronqué issu d'un flux syndiqué et repris d'une seule dépêche d'agence sans recoupement indépendant.",
+    "items": [
+      {
+        "kind": "zone_grise",
+        "summary": "Les deux liens collectés proviennent de la même dépêche d'origine : aucun recoupement multi-sources n'est comptabilisé.",
+        "source_ids": []
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "src-depeche-a-2026",
+      "doi_or_id": "WIRE-2026-884-A",
+      "title": "Capteur clinique : premiers essais (reprise titre A)",
+      "source_name": "Quotidien Alpha",
+      "origin_group": "agence-fil-unique",
+      "document_family": "presse_recoupee",
+      "document_nature": "signal_precoce",
+      "url": "https://example.org/alpha-capteur-2026",
+      "published_at": "2026-12-24",
+      "accessed_at": "2026-12-25T15:40:00Z",
+      "corroborates_claim": false
+    },
+    {
+      "id": "src-depeche-b-2026",
+      "doi_or_id": "WIRE-2026-884-B",
+      "title": "Capteur clinique : premiers essais (reprise titre B)",
+      "source_name": "Journal Bêta",
+      "origin_group": "agence-fil-unique",
+      "document_family": "presse_recoupee",
+      "document_nature": "signal_precoce",
+      "url": "https://example.org/beta-capteur-2026",
+      "published_at": "2026-12-24",
+      "accessed_at": "2026-12-25T15:41:00Z",
+      "corroborates_claim": false
+    }
+  ]
+}

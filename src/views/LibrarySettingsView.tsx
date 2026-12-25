@@ -1,7 +1,12 @@
 import { useRef, useState } from "react";
-import { Archive, Download, RotateCcw, Upload } from "lucide-react";
+import { Archive, Download, RefreshCw, RotateCcw, Upload } from "lucide-react";
 import { AVAILABILITY_LABELS, DRAWER_LABELS, formatShortDate } from "../domain/highlights";
 import { validateImportedBundle } from "../domain/exportImport";
+import {
+  validateEditorialFeed,
+  type EditorialFeedPayload,
+  type MergeSummary,
+} from "../domain/mergeEditorial";
 import type { DrawerKind, LumenBundle } from "../domain/types";
 
 interface LibrarySettingsViewProps {
@@ -9,6 +14,7 @@ interface LibrarySettingsViewProps {
   onTogglePolePreprints: (poleId: string, value: boolean) => void;
   onExportFullJson: () => void;
   onImportBundle: (bundle: LumenBundle) => void;
+  onMergeEditorialFeed: (feed: EditorialFeedPayload) => Promise<MergeSummary>;
   onResetSeed: () => void;
   onOpenItem: (drawer: DrawerKind, id: string) => void;
 }
@@ -18,19 +24,107 @@ export function LibrarySettingsView({
   onTogglePolePreprints,
   onExportFullJson,
   onImportBundle,
+  onMergeEditorialFeed,
   onResetSeed,
   onOpenItem,
 }: LibrarySettingsViewProps) {
   const fileRef = useRef<HTMLInputElement>(null);
+  const feedFileRef = useRef<HTMLInputElement>(null);
   const [importFeedback, setImportFeedback] = useState<{
     kind: "ok" | "error";
     message: string;
   } | null>(null);
+  const [feedFeedback, setFeedFeedback] = useState<{
+    kind: "ok" | "error";
+    message: string;
+  } | null>(null);
+  const [isApplyingFeed, setIsApplyingFeed] = useState(false);
 
   const poles = bundle.topics.filter((t) => t.is_pole);
   const prefsByPole = new Map(
     bundle.pole_preferences.map((p) => [p.pole_id, p.show_preprints_and_controversies]),
   );
+
+  function formatSummary(summary: MergeSummary, sourceLabel: string): string {
+    const parts: string[] = [];
+    if (summary.addedFlashes > 0) parts.push(`+${summary.addedFlashes} flash`);
+    if (summary.updatedFlashes > 0) parts.push(`${summary.updatedFlashes} flash mis à jour`);
+    if (summary.addedDossiers > 0) parts.push(`+${summary.addedDossiers} dossier(s)`);
+    if (summary.addedLessons > 0) parts.push(`+${summary.addedLessons} leçon(s)`);
+    if (summary.addedCriticalUpdates > 0) {
+      parts.push(`+${summary.addedCriticalUpdates} mise(s) à jour critique(s)`);
+    }
+    if (summary.retractedSnapshots > 0) {
+      parts.push(`${summary.retractedSnapshots} archive(s) rétractée(s)`);
+    }
+    const delta = parts.length > 0 ? parts.join(" · ") : "aucun nouvel élément";
+    return (
+      `Fusion appliquée (${sourceLabel}) : ${delta}. ` +
+      `Préservés : ${summary.preservedPersonalHighlights} surlignage(s) et ` +
+      `${summary.preservedPersonalNotes} note(s) personnelle(s).`
+    );
+  }
+
+  async function handleApplyDemoFeed() {
+    setIsApplyingFeed(true);
+    setFeedFeedback(null);
+    try {
+      const resp = await fetch("/feeds/pipeline_feed.json", { cache: "no-store" });
+      if (!resp.ok) {
+        throw new Error(`HTTP ${resp.status}`);
+      }
+      const parsed: unknown = await resp.json();
+      const validation = validateEditorialFeed(parsed);
+      if (!validation.valid || !validation.feed) {
+        setFeedFeedback({
+          kind: "error",
+          message: `Flux refusé : ${validation.errors.join(" · ")}`,
+        });
+        return;
+      }
+      const summary = await onMergeEditorialFeed(validation.feed);
+      setFeedFeedback({
+        kind: "ok",
+        message: formatSummary(summary, "pipeline_feed.json"),
+      });
+    } catch (err) {
+      setFeedFeedback({
+        kind: "error",
+        message: `Impossible de charger le flux local : ${err instanceof Error ? err.message : String(err)}`,
+      });
+    } finally {
+      setIsApplyingFeed(false);
+    }
+  }
+
+  async function handleEditorialFeedFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed: unknown = JSON.parse(text);
+      const validation = validateEditorialFeed(parsed);
+      if (!validation.valid || !validation.feed) {
+        setFeedFeedback({
+          kind: "error",
+          message: `Flux éditorial refusé : ${validation.errors.join(" · ")}`,
+        });
+      } else {
+        const summary = await onMergeEditorialFeed(validation.feed);
+        setFeedFeedback({
+          kind: "ok",
+          message: formatSummary(summary, file.name),
+        });
+      }
+    } catch (err) {
+      setFeedFeedback({
+        kind: "error",
+        message: `Fichier de flux illisible : ${err instanceof Error ? err.message : String(err)}`,
+      });
+    } finally {
+      e.target.value = "";
+    }
+  }
 
   async function handleFileSelect(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -77,6 +171,57 @@ export function LibrarySettingsView({
       </header>
 
       <div className="settings-grid">
+        <section className="panel-section" aria-labelledby="pipeline-title">
+          <h2 id="pipeline-title" style={{ fontSize: "1.08rem" }}>
+            Collecte &amp; recoupement (pipeline local)
+          </h2>
+          <p className="subtle-note">
+            Fusionne un lot éditorial généré par <code>pipeline/build_bundle.py</code> (règles
+            anti faux recoupement, 3 surlignages sous contrat) <strong>sans jamais écraser</strong>{" "}
+            vos surlignages, notes ni états de lecture personnels.
+          </p>
+          <div className="toolbar-row">
+            <button
+              id="btn-apply-pipeline-feed"
+              type="button"
+              className="btn btn-primary"
+              disabled={isApplyingFeed}
+              onClick={() => void handleApplyDemoFeed()}
+            >
+              <RefreshCw size={15} aria-hidden="true" />
+              <span>
+                {isApplyingFeed
+                  ? "Application en cours…"
+                  : "Appliquer le lot du pipeline (démo)"}
+              </span>
+            </button>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => feedFileRef.current?.click()}
+            >
+              <Upload size={15} aria-hidden="true" />
+              <span>Importer un flux éditorial JSON</span>
+            </button>
+            <input
+              ref={feedFileRef}
+              type="file"
+              accept="application/json,.json"
+              className="sr-only"
+              onChange={(e) => void handleEditorialFeedFile(e)}
+            />
+          </div>
+          {feedFeedback && (
+            <div
+              id="pipeline-feed-feedback"
+              className={`feedback-line ${feedFeedback.kind}`}
+              role="status"
+            >
+              {feedFeedback.message}
+            </div>
+          )}
+        </section>
+
         <section className="panel-section" aria-labelledby="prefs-title">
           <h2 id="prefs-title" style={{ fontSize: "1.08rem" }}>
             Prépublications &amp; controverses par pôle (Option B)

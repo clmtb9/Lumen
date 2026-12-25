@@ -1,0 +1,357 @@
+{
+  "feed_version": "1.0.0",
+  "generated_at": "2026-12-25T16:47:34Z",
+  "pipeline_report": {
+    "items_processed": 3,
+    "annotations_accepted": 3,
+    "annotations_rejected": 0,
+    "critical_updates": 1,
+    "minor_updates": 0,
+    "course_evolutions": 0,
+    "items": [
+      {
+        "id": "df-sobriete-eau-2026",
+        "drawer": "digest_flash",
+        "corroboration_status": "recoupe_multi_sources",
+        "textual_check_status": "effectue",
+        "unchecked_reason": null,
+        "annotations_accepted": 2,
+        "annotations_rejected": 0
+      },
+      {
+        "id": "df-depeche-rss-2026",
+        "drawer": "digest_flash",
+        "corroboration_status": "indexe_non_recoupe",
+        "textual_check_status": "non_effectue",
+        "unchecked_reason": "texte_tronque",
+        "annotations_accepted": 0,
+        "annotations_rejected": 0
+      },
+      {
+        "id": "df-preprint-ia-2026",
+        "drawer": "digest_flash",
+        "corroboration_status": "source_unique_identifiee",
+        "textual_check_status": "effectue",
+        "unchecked_reason": null,
+        "annotations_accepted": 1,
+        "annotations_rejected": 0
+      }
+    ]
+  },
+  "editorial": {
+    "schema_version": "1.0.0",
+    "generated_at": "2026-12-25T16:47:34Z",
+    "topics": [],
+    "sources": [
+      {
+        "id": "src-agence-eau-2026",
+        "doi_or_id": "AE-2026-IND-04",
+        "title": "Note de conjoncture sur les prélèvements industriels",
+        "source_name": "Agences de l'eau (synthèse)",
+        "document_family": "texte_institutionnel",
+        "document_nature": "source_primaire_institutionnelle",
+        "url": "https://example.org/agences-eau-2026",
+        "published_at": "2026-11-04",
+        "accessed_at": "2026-12-25T15:30:00Z"
+      },
+      {
+        "id": "src-enquete-presse-eau-2026",
+        "doi_or_id": "PRESSE-2026-EAU-19",
+        "title": "Recoupement industriel : comment les sites mesurent leurs économies d'eau",
+        "source_name": "Le Courrier Technique",
+        "document_family": "presse_recoupee",
+        "document_nature": "presse_recoupee",
+        "url": "https://example.org/courrier-eau-2026",
+        "published_at": "2026-11-18",
+        "accessed_at": "2026-12-25T15:35:00Z"
+      },
+      {
+        "id": "src-depeche-a-2026",
+        "doi_or_id": "WIRE-2026-884-A",
+        "title": "Capteur clinique : premiers essais (reprise titre A)",
+        "source_name": "Quotidien Alpha",
+        "document_family": "presse_recoupee",
+        "document_nature": "signal_precoce",
+        "url": "https://example.org/alpha-capteur-2026",
+        "published_at": "2026-12-24",
+        "accessed_at": "2026-12-25T15:40:00Z"
+      },
+      {
+        "id": "src-depeche-b-2026",
+        "doi_or_id": "WIRE-2026-884-B",
+        "title": "Capteur clinique : premiers essais (reprise titre B)",
+        "source_name": "Journal Bêta",
+        "document_family": "presse_recoupee",
+        "document_nature": "signal_precoce",
+        "url": "https://example.org/beta-capteur-2026",
+        "published_at": "2026-12-24",
+        "accessed_at": "2026-12-25T15:41:00Z"
+      },
+      {
+        "id": "src-preprint-triage-2026",
+        "doi_or_id": "medRxiv-2026.11.00871",
+        "title": "Retrospective evaluation of emergency triage assistance across three urban hospitals",
+        "source_name": "medRxiv (prépublication)",
+        "document_family": "etude_revue",
+        "document_nature": "signal_precoce",
+        "url": "https://example.org/medrxiv-triage-2026",
+        "published_at": "2026-11-28",
+        "accessed_at": "2026-12-24T11:00:00Z"
+      },
+      {
+        "id": "src-erratum-triage-2026",
+        "doi_or_id": "medRxiv-2026.11.00871-v2",
+        "title": "Erratum — Updated exclusion criteria on site B",
+        "source_name": "medRxiv (erratum v2)",
+        "document_family": "etude_revue",
+        "document_nature": "signal_precoce",
+        "url": "https://example.org/medrxiv-triage-2026-v2",
+        "published_at": "2026-12-20",
+        "accessed_at": "2026-12-25T15:45:00Z"
+      }
+    ],
+    "source_conflicts": [],
+    "digest_flashes": [
+      {
+        "id": "df-sobriete-eau-2026",
+        "drawer": "digest_flash",
+        "title": "Sobriété hydrique industrielle : premiers bilans chiffrés à cadrer",
+        "topic_ids": [
+          "topic-ecologie",
+          "topic-reseaux"
+        ],
+        "estimated_minutes": 4,
+        "is_preprint_or_controversy": false,
+        "document_nature": {
+          "nature": "presse_recoupee",
+          "document_family": "presse_recoupee"
+        },
+        "verification_state": {
+          "corroboration_status": "recoupe_multi_sources",
+          "textual_check_status": "effectue",
+          "unchecked_reason": null,
+          "last_verified_at": "2026-12-25T16:47:34Z",
+          "correction_status": "aucun"
+        },
+        "limits_box": {
+          "compact_summary": "Premiers retours partiels : les comparaisons entre bassins exigent une standardisation pluviométrique.",
+          "items": [
+            {
+              "kind": "limite_methodologique",
+              "summary": "Les modes de calcul distinguent inégalement l'eau prélevée brute et l'eau restituée au milieu.",
+              "source_ids": [
+                "src-agence-eau-2026"
+              ]
+            },
+            {
+              "kind": "zone_grise",
+              "summary": "L'effet des arrêts techniques saisonniers sur la baisse mesurée n'est pas encore isolé.",
+              "source_ids": []
+            }
+          ]
+        },
+        "source_ids": [
+          "src-agence-eau-2026",
+          "src-enquete-presse-eau-2026"
+        ],
+        "conflict_ids": [],
+        "temporal_maturity": "en_consolidation",
+        "paragraphs": [
+          {
+            "id": "p-df-sobriete-eau-2026-01",
+            "text": "Un premier bilan évoque une réduction de 22 % des prélèvements d'eau potable dans plusieurs usines de refroidissement."
+          },
+          {
+            "id": "p-df-sobriete-eau-2026-02",
+            "text": "Plusieurs commentaires saluent déjà une révolution sans précédent pour l'ensemble du secteur manufacturier."
+          },
+          {
+            "id": "p-df-sobriete-eau-2026-03",
+            "text": "Des agences de bassin soulignent toutefois que la comparaison directe reste difficile sans standardisation des relevés pluviométriques et des volumes recyclés."
+          }
+        ]
+      },
+      {
+        "id": "df-depeche-rss-2026",
+        "drawer": "digest_flash",
+        "title": "Dépêche syndiquée : nouveau capteur clinique en cours d'évaluation",
+        "topic_ids": [
+          "topic-sciences",
+          "topic-ia-sante"
+        ],
+        "estimated_minutes": 3,
+        "is_preprint_or_controversy": true,
+        "document_nature": {
+          "nature": "signal_precoce",
+          "document_family": "presse_recoupee"
+        },
+        "verification_state": {
+          "corroboration_status": "indexe_non_recoupe",
+          "textual_check_status": "non_effectue",
+          "unchecked_reason": "texte_tronque",
+          "last_verified_at": null,
+          "correction_status": "aucun"
+        },
+        "limits_box": {
+          "compact_summary": "Texte tronqué issu d'un flux syndiqué et repris d'une seule dépêche d'agence sans recoupement indépendant.",
+          "items": [
+            {
+              "kind": "zone_grise",
+              "summary": "Les deux liens collectés proviennent de la même dépêche d'origine : aucun recoupement multi-sources n'est comptabilisé.",
+              "source_ids": []
+            }
+          ]
+        },
+        "source_ids": [
+          "src-depeche-a-2026",
+          "src-depeche-b-2026"
+        ],
+        "conflict_ids": [],
+        "temporal_maturity": "a_chaud",
+        "paragraphs": [
+          {
+            "id": "p-df-depeche-rss-2026-01",
+            "text": "Une équipe universitaire annonce des résultats préliminaires prometteurs sur un capteur portable de suivi respiratoire…"
+          }
+        ]
+      },
+      {
+        "id": "df-preprint-ia-2026",
+        "drawer": "digest_flash",
+        "title": "Prépublication : gains de triage révisés dans trois hôpitaux européens",
+        "topic_ids": [
+          "topic-sciences",
+          "topic-ia-sante"
+        ],
+        "estimated_minutes": 3,
+        "is_preprint_or_controversy": true,
+        "document_nature": {
+          "nature": "signal_precoce",
+          "document_family": "etude_revue"
+        },
+        "verification_state": {
+          "corroboration_status": "source_unique_identifiee",
+          "textual_check_status": "effectue",
+          "unchecked_reason": null,
+          "last_verified_at": "2026-12-25T16:47:34Z",
+          "correction_status": "erratum"
+        },
+        "limits_box": {
+          "compact_summary": "Prépublication ayant fait l'objet d'un erratum sur le calcul des dossiers exclus ; validation prospective absente.",
+          "items": [
+            {
+              "kind": "limite_methodologique",
+              "summary": "Aucune évaluation prospective en conditions réelles ni groupe témoin randomisé n'a encore été publié.",
+              "source_ids": [
+                "src-preprint-triage-2026"
+              ]
+            },
+            {
+              "kind": "contre_argument",
+              "summary": "L'erratum de décembre 2026 réduit l'ampleur estimée du gain après nettoyage des dossiers incomplets.",
+              "source_ids": [
+                "src-erratum-triage-2026"
+              ]
+            }
+          ]
+        },
+        "source_ids": [
+          "src-preprint-triage-2026",
+          "src-erratum-triage-2026"
+        ],
+        "conflict_ids": [],
+        "temporal_maturity": "a_chaud",
+        "paragraphs": [
+          {
+            "id": "p-df2-01",
+            "text": "Une prépublication mise en ligne sans relecture par les pairs rapporte une réduction du temps de triage aux urgences de 19 % grâce à un modèle d'aide à la décision."
+          },
+          {
+            "id": "p-df2-02",
+            "text": "Les auteurs reconnaissent que l'outil n'a été testé qu'en conditions rétrospectives sur trois établissements urbains dotés de dossiers informatisés homogènes."
+          },
+          {
+            "id": "p-df2-03",
+            "text": "Un erratum publié en décembre 2026 révise la baisse observée sur l'un des sites pilotes après retrait des dossiers incomplets."
+          }
+        ]
+      }
+    ],
+    "long_dossiers": [],
+    "courses": [],
+    "course_lessons": [],
+    "system_annotations": [
+      {
+        "id": "sys-df-sobriete-eau-2026-01",
+        "target_drawer": "digest_flash",
+        "target_id": "df-sobriete-eau-2026",
+        "anchor": {
+          "paragraph_id": "p-df-sobriete-eau-2026-01",
+          "exact_quote": "réduction de 22 %",
+          "start_offset": 28,
+          "end_offset": 45
+        },
+        "category": "cadre_manquant",
+        "short_justification": "Affirmation chiffrée sans précision détectée dans le paragraphe pour : echantillon, periode, perimetre, methode.",
+        "is_isolated_word_exception": false,
+        "exception_rationale": null,
+        "missing_dimensions": [
+          "echantillon",
+          "periode",
+          "perimetre",
+          "methode"
+        ]
+      },
+      {
+        "id": "sys-df-sobriete-eau-2026-02",
+        "target_drawer": "digest_flash",
+        "target_id": "df-sobriete-eau-2026",
+        "anchor": {
+          "paragraph_id": "p-df-sobriete-eau-2026-02",
+          "exact_quote": "révolution sans précédent",
+          "start_offset": 40,
+          "end_offset": 65
+        },
+        "category": "cadrage_rhetorique",
+        "short_justification": "Locution hyperbolique qualifiant une évolution mesurée sans référentiel comparatif.",
+        "is_isolated_word_exception": false,
+        "exception_rationale": null,
+        "rhetorical_pattern": "superlatif_absolutiste"
+      },
+      {
+        "id": "sys-df-preprint-ia-2026-01",
+        "target_drawer": "digest_flash",
+        "target_id": "df-preprint-ia-2026",
+        "anchor": {
+          "paragraph_id": "p-df2-01",
+          "exact_quote": "réduction du temps de triage aux urgences de 19 %",
+          "start_offset": 75,
+          "end_offset": 124
+        },
+        "category": "fait_conteste",
+        "short_justification": "Un erratum ultérieur des auteurs signale une baisse révisée à la hausse des dossiers exclus sur un site pilote.",
+        "is_isolated_word_exception": false,
+        "exception_rationale": null,
+        "supporting_source_ids": [
+          "src-erratum-triage-2026"
+        ]
+      }
+    ],
+    "update_events": [
+      {
+        "id": "upd-pipeline-001",
+        "target_drawer": "digest_flash",
+        "target_id": "df-preprint-ia-2026",
+        "course_id": null,
+        "severity": "critique",
+        "channel": "updates_tab",
+        "marks_item": true,
+        "summary": "Erratum v2 publié sur les critères d'exclusion des dossiers incomplets (impact sur le chiffre de 19 %).",
+        "occurred_at": "2026-12-25T15:45:00Z",
+        "source_ids": [
+          "src-erratum-triage-2026"
+        ]
+      }
+    ]
+  }
+}

@@ -25,6 +25,8 @@ npm run test               # Tests unitaires Vitest
 npm run build              # Vérification TypeScript + build Vite + Service Worker PWA
 npm run preview            # Prévisualiser le build de production
 npm run validate:model     # Valider le JSON Schema, sample_bundle.json et les tests négatifs
+npm run pipeline:run       # Collecter/recouper pipeline/inbox/ et générer public/feeds/pipeline_feed.json
+npm run pipeline:test      # Tests unitaires Python du pipeline
 ```
 
 ## Arborescence
@@ -33,7 +35,9 @@ npm run validate:model     # Valider le JSON Schema, sample_bundle.json et les t
 - [cahier_des_charges_lumen.md](cahier_des_charges_lumen.md) — Cahier des charges fonctionnel consolidé.
 - [docs/contrat_surlignages.md](docs/contrat_surlignages.md) — Contrat normatif des 3 surlignages automatiques et des états vides.
 - [docs/modele_donnees.md](docs/modele_donnees.md) — Modèle conceptuel des données v1, arbitrages V1 validés et contrat d'export.
+- [docs/pipeline_collecte.md](docs/pipeline_collecte.md) — Pipeline local de collecte, recoupement anti faux recoupement et fusion non destructive.
 - [schema/lumen.schema.json](schema/lumen.schema.json) — JSON Schema Draft 2020-12.
 - [schema/examples/sample_bundle.json](schema/examples/sample_bundle.json) — Jeu témoin unique (également chargé au premier lancement de la PWA).
 - [scripts/validate_model.py](scripts/validate_model.py) — Validateur Python stdlib avec tests négatifs.
+- `pipeline/` — Collecte, recoupement, détection contractuelle et CLI Python stdlib.
 - `src/` — Application React/TypeScript (domaine, stockage IndexedDB, design system Vanilla CSS, composants et vues).

@@ -21,6 +21,11 @@ import type {
   UserItemState,
 } from "./domain/types";
 import {
+  mergeEditorialFeed,
+  type EditorialFeedPayload,
+  type MergeSummary,
+} from "./domain/mergeEditorial";
+import {
   addPersonalHighlight,
   deletePersonalHighlight,
   deletePersonalNote,
@@ -28,6 +33,7 @@ import {
   loadAppState,
   resetToSeed,
   saveCourseEnrollment,
+  saveEditorialMerge,
   savePersonalNote,
   savePolePreference,
   saveSourceSnapshots,
@@ -319,6 +325,19 @@ export function App() {
     setToast("Données importées localement.");
   }
 
+  async function handleMergeEditorialFeed(
+    feed: EditorialFeedPayload,
+  ): Promise<MergeSummary> {
+    if (!bundle) {
+      throw new Error("Bibliothèque locale non initialisée.");
+    }
+    const { bundle: merged, summary } = mergeEditorialFeed(bundle, feed);
+    await saveEditorialMerge(merged);
+    setBundle(merged);
+    setToast("Lot éditorial fusionné (données personnelles préservées).");
+    return summary;
+  }
+
   async function handleResetSeed() {
     const fresh = await resetToSeed();
     setBundle(fresh);
@@ -443,6 +462,7 @@ export function App() {
               setToast("Sauvegarde JSON complète téléchargée.");
             }}
             onImportBundle={(next) => void handleImportBundle(next)}
+            onMergeEditorialFeed={handleMergeEditorialFeed}
             onResetSeed={() => void handleResetSeed()}
             onOpenItem={handleOpenItem}
           />

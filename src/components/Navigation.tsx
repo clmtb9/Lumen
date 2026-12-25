@@ -71,7 +71,11 @@ export function Navigation({
               {id === "updates" && criticalUpdateCount > 0 && (
                 <span
                   className="nav-badge"
-                  aria-label={`${criticalUpdateCount} mise à jour critique`}
+                  aria-label={`${criticalUpdateCount} ${
+                    criticalUpdateCount > 1
+                      ? "mises à jour critiques"
+                      : "mise à jour critique"
+                  }`}
                 >
                   {criticalUpdateCount}
                 </span>

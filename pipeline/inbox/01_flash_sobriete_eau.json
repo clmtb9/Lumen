@@ -1,0 +1,58 @@
+{
+  "id": "df-sobriete-eau-2026",
+  "drawer": "digest_flash",
+  "title": "Sobriété hydrique industrielle : premiers bilans chiffrés à cadrer",
+  "topic_ids": ["topic-ecologie", "topic-reseaux"],
+  "estimated_minutes": 4,
+  "temporal_maturity": "en_consolidation",
+  "is_preprint_or_controversy": false,
+  "correction_status": "aucun",
+  "document_nature": {
+    "nature": "presse_recoupee",
+    "document_family": "presse_recoupee"
+  },
+  "raw_text": "Un premier bilan évoque une réduction de 22 % des prélèvements d'eau potable dans plusieurs usines de refroidissement.\n\nPlusieurs commentaires saluent déjà une révolution sans précédent pour l'ensemble du secteur manufacturier.\n\nDes agences de bassin soulignent toutefois que la comparaison directe reste difficile sans standardisation des relevés pluviométriques et des volumes recyclés.",
+  "limits_box": {
+    "compact_summary": "Premiers retours partiels : les comparaisons entre bassins exigent une standardisation pluviométrique.",
+    "items": [
+      {
+        "kind": "limite_methodologique",
+        "summary": "Les modes de calcul distinguent inégalement l'eau prélevée brute et l'eau restituée au milieu.",
+        "source_ids": ["src-agence-eau-2026"]
+      },
+      {
+        "kind": "zone_grise",
+        "summary": "L'effet des arrêts techniques saisonniers sur la baisse mesurée n'est pas encore isolé.",
+        "source_ids": []
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "src-agence-eau-2026",
+      "doi_or_id": "AE-2026-IND-04",
+      "title": "Note de conjoncture sur les prélèvements industriels",
+      "source_name": "Agences de l'eau (synthèse)",
+      "origin_group": "agences-eau-fr",
+      "document_family": "texte_institutionnel",
+      "document_nature": "source_primaire_institutionnelle",
+      "url": "https://example.org/agences-eau-2026",
+      "published_at": "2026-11-04",
+      "accessed_at": "2026-12-25T15:30:00Z",
+      "corroborates_claim": true
+    },
+    {
+      "id": "src-enquete-presse-eau-2026",
+      "doi_or_id": "PRESSE-2026-EAU-19",
+      "title": "Recoupement industriel : comment les sites mesurent leurs économies d'eau",
+      "source_name": "Le Courrier Technique",
+      "origin_group": "courrier-technique",
+      "document_family": "presse_recoupee",
+      "document_nature": "presse_recoupee",
+      "url": "https://example.org/courrier-eau-2026",
+      "published_at": "2026-11-18",
+      "accessed_at": "2026-12-25T15:35:00Z",
+      "corroborates_claim": true
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "df-preprint-ia-2026",
+  "drawer": "digest_flash",
+  "title": "Prépublication : gains de triage révisés dans trois hôpitaux européens",
+  "topic_ids": ["topic-sciences", "topic-ia-sante"],
+  "estimated_minutes": 3,
+  "temporal_maturity": "a_chaud",
+  "is_preprint_or_controversy": true,
+  "correction_status": "erratum",
+  "document_nature": {
+    "nature": "signal_precoce",
+    "document_family": "etude_revue"
+  },
+  "paragraphs": [
+    {
+      "id": "p-df2-01",
+      "text": "Une prépublication mise en ligne sans relecture par les pairs rapporte une réduction du temps de triage aux urgences de 19 % grâce à un modèle d'aide à la décision."
+    },
+    {
+      "id": "p-df2-02",
+      "text": "Les auteurs reconnaissent que l'outil n'a été testé qu'en conditions rétrospectives sur trois établissements urbains dotés de dossiers informatisés homogènes."
+    },
+    {
+      "id": "p-df2-03",
+      "text": "Un erratum publié en décembre 2026 révise la baisse observée sur l'un des sites pilotes après retrait des dossiers incomplets."
+    }
+  ],
+  "disputed_claims": [
+    {
+      "paragraph_id": "p-df2-01",
+      "quote": "réduction du temps de triage aux urgences de 19 %",
+      "justification": "Un erratum ultérieur des auteurs signale une baisse révisée à la hausse des dossiers exclus sur un site pilote.",
+      "supporting_source_ids": ["src-erratum-triage-2026"]
+    }
+  ],
+  "limits_box": {
+    "compact_summary": "Prépublication ayant fait l'objet d'un erratum sur le calcul des dossiers exclus ; validation prospective absente.",
+    "items": [
+      {
+        "kind": "limite_methodologique",
+        "summary": "Aucune évaluation prospective en conditions réelles ni groupe témoin randomisé n'a encore été publié.",
+        "source_ids": ["src-preprint-triage-2026"]
+      },
+      {
+        "kind": "contre_argument",
+        "summary": "L'erratum de décembre 2026 réduit l'ampleur estimée du gain après nettoyage des dossiers incomplets.",
+        "source_ids": ["src-erratum-triage-2026"]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "src-preprint-triage-2026",
+      "doi_or_id": "medRxiv-2026.11.00871",
+      "title": "Retrospective evaluation of emergency triage assistance across three urban hospitals",
+      "source_name": "medRxiv (prépublication)",
+      "origin_group": "medrxiv-triage",
+      "document_family": "etude_revue",
+      "document_nature": "signal_precoce",
+      "url": "https://example.org/medrxiv-triage-2026",
+      "published_at": "2026-11-28",
+      "accessed_at": "2026-12-24T11:00:00Z",
+      "corroborates_claim": true
+    },
+    {
+      "id": "src-erratum-triage-2026",
+      "doi_or_id": "medRxiv-2026.11.00871-v2",
+      "title": "Erratum — Updated exclusion criteria on site B",
+      "source_name": "medRxiv (erratum v2)",
+      "origin_group": "medrxiv-triage",
+      "document_family": "etude_revue",
+      "document_nature": "signal_precoce",
+      "url": "https://example.org/medrxiv-triage-2026-v2",
+      "published_at": "2026-12-20",
+      "accessed_at": "2026-12-25T15:45:00Z",
+      "corroborates_claim": true
+    }
+  ],
+  "update_events": [
+    {
+      "id": "upd-pipeline-001",
+      "correction_status": "erratum",
+      "summary": "Erratum v2 publié sur les critères d'exclusion des dossiers incomplets (impact sur le chiffre de 19 %).",
+      "occurred_at": "2026-12-25T15:45:00Z",
+      "source_ids": ["src-erratum-triage-2026"]
+    }
+  ]
+}
