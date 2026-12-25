@@ -1,0 +1,694 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumen.local/schemas/lumen-v1.schema.json",
+  "title": "Lumen Data Bundle (v1)",
+  "description": "Schéma JSON Draft 2020-12 du modèle conceptuel de données Lumen v1. Sépare explicitement la couche éditoriale/système de la couche personnelle utilisateur.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "topics",
+    "pole_preferences",
+    "sources",
+    "source_conflicts",
+    "digest_flashes",
+    "long_dossiers",
+    "courses",
+    "course_lessons",
+    "system_annotations",
+    "update_events",
+    "personal_highlights",
+    "personal_notes",
+    "user_item_states",
+    "user_course_enrollments",
+    "source_snapshots"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "topics": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/Topic" } },
+    "pole_preferences": { "type": "array", "items": { "$ref": "#/$defs/PolePreference" } },
+    "sources": { "type": "array", "items": { "$ref": "#/$defs/SourceRef" } },
+    "source_conflicts": { "type": "array", "items": { "$ref": "#/$defs/SourceConflict" } },
+    "digest_flashes": { "type": "array", "items": { "$ref": "#/$defs/DigestFlash" } },
+    "long_dossiers": { "type": "array", "items": { "$ref": "#/$defs/LongDossier" } },
+    "courses": { "type": "array", "items": { "$ref": "#/$defs/Course" } },
+    "course_lessons": { "type": "array", "items": { "$ref": "#/$defs/CourseLesson" } },
+    "system_annotations": { "type": "array", "items": { "$ref": "#/$defs/SystemAnnotation" } },
+    "update_events": { "type": "array", "items": { "$ref": "#/$defs/UpdateEvent" } },
+    "personal_highlights": { "type": "array", "items": { "$ref": "#/$defs/PersonalHighlight" } },
+    "personal_notes": { "type": "array", "items": { "$ref": "#/$defs/PersonalNote" } },
+    "user_item_states": { "type": "array", "items": { "$ref": "#/$defs/UserItemState" } },
+    "user_course_enrollments": { "type": "array", "items": { "$ref": "#/$defs/UserCourseEnrollment" } },
+    "source_snapshots": { "type": "array", "items": { "$ref": "#/$defs/SourceSnapshot" } }
+  },
+  "$defs": {
+    "DrawerKind": {
+      "type": "string",
+      "enum": ["digest_flash", "dossier_long", "parcours_cours"]
+    },
+    "TemporalMaturity": {
+      "type": "string",
+      "enum": ["a_chaud", "en_consolidation", "stabilise"]
+    },
+    "DocumentFamily": {
+      "type": "string",
+      "enum": ["etude_revue", "texte_institutionnel", "presse_recoupee", "archive_cours"]
+    },
+    "DocumentNature": {
+      "type": "string",
+      "enum": [
+        "source_primaire_institutionnelle",
+        "synthese_meta_analyse",
+        "presse_recoupee",
+        "signal_precoce"
+      ]
+    },
+    "CorroborationStatus": {
+      "type": "string",
+      "enum": [
+        "recoupe_multi_sources",
+        "source_unique_identifiee",
+        "en_cours_recoupement",
+        "indexe_non_recoupe"
+      ]
+    },
+    "UncheckedReason": {
+      "type": "string",
+      "enum": [
+        "texte_absent",
+        "texte_tronque",
+        "format_non_analysable",
+        "analyse_non_lancee"
+      ]
+    },
+    "CorrectionStatus": {
+      "type": "string",
+      "enum": ["aucun", "erratum", "correction_majeure", "retractation"]
+    },
+    "AnnotationCategory": {
+      "type": "string",
+      "enum": ["fait_conteste", "cadre_manquant", "cadrage_rhetorique"]
+    },
+    "MissingDimension": {
+      "type": "string",
+      "enum": ["perimetre", "echantillon", "periode", "methode"]
+    },
+    "Topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "slug", "label", "parent_id", "is_pole"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "slug": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "parent_id": { "type": ["string", "null"] },
+        "is_pole": { "type": "boolean" }
+      }
+    },
+    "PolePreference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pole_id", "show_preprints_and_controversies"],
+      "properties": {
+        "pole_id": { "type": "string", "minLength": 1 },
+        "show_preprints_and_controversies": { "type": "boolean", "default": true }
+      }
+    },
+    "ContentParagraph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "text": { "type": "string", "minLength": 1 }
+      }
+    },
+    "ContentChapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "order", "title", "paragraphs"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "order": { "type": "integer", "minimum": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "paragraphs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/ContentParagraph" }
+        }
+      }
+    },
+    "DocumentNatureBadge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nature", "document_family"],
+      "properties": {
+        "nature": { "$ref": "#/$defs/DocumentNature" },
+        "document_family": { "$ref": "#/$defs/DocumentFamily" }
+      }
+    },
+    "VerificationStateBadge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "corroboration_status",
+        "textual_check_status",
+        "unchecked_reason",
+        "last_verified_at",
+        "correction_status"
+      ],
+      "properties": {
+        "corroboration_status": { "$ref": "#/$defs/CorroborationStatus" },
+        "textual_check_status": { "type": "string", "enum": ["effectue", "non_effectue"] },
+        "unchecked_reason": {
+          "oneOf": [{ "$ref": "#/$defs/UncheckedReason" }, { "type": "null" }]
+        },
+        "last_verified_at": { "type": ["string", "null"], "format": "date-time" },
+        "correction_status": { "$ref": "#/$defs/CorrectionStatus" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "textual_check_status": { "const": "non_effectue" } } },
+          "then": { "properties": { "unchecked_reason": { "$ref": "#/$defs/UncheckedReason" } } }
+        },
+        {
+          "if": { "properties": { "textual_check_status": { "const": "effectue" } } },
+          "then": { "properties": { "unchecked_reason": { "type": "null" } } }
+        }
+      ]
+    },
+    "LimitsItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "summary", "source_ids"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["limite_methodologique", "contre_argument", "zone_grise"]
+        },
+        "summary": { "type": "string", "minLength": 1 },
+        "source_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "LimitsBox": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["compact_summary", "items"],
+      "properties": {
+        "compact_summary": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/LimitsItem" }
+        }
+      }
+    },
+    "TextAnchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["paragraph_id", "exact_quote", "start_offset", "end_offset"],
+      "properties": {
+        "paragraph_id": { "type": "string", "minLength": 1 },
+        "exact_quote": { "type": "string", "minLength": 1 },
+        "start_offset": { "type": "integer", "minimum": 0 },
+        "end_offset": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "SourceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "doi_or_id",
+        "title",
+        "source_name",
+        "document_family",
+        "document_nature",
+        "url",
+        "published_at",
+        "accessed_at"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "doi_or_id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "source_name": { "type": "string", "minLength": 1 },
+        "document_family": { "$ref": "#/$defs/DocumentFamily" },
+        "document_nature": { "$ref": "#/$defs/DocumentNature" },
+        "url": { "type": "string", "format": "uri" },
+        "published_at": { "type": "string", "format": "date" },
+        "accessed_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "ConflictPosition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "position_id",
+        "methodological_rank",
+        "evidence_tier",
+        "source_id",
+        "dated_at",
+        "summary"
+      ],
+      "properties": {
+        "position_id": { "type": "string", "minLength": 1 },
+        "methodological_rank": { "type": "integer", "minimum": 1 },
+        "evidence_tier": {
+          "type": "string",
+          "enum": [
+            "synthese_meta_analyse",
+            "etude_primaire",
+            "rapport_institutionnel",
+            "enquete_presse",
+            "signal_precoce"
+          ]
+        },
+        "source_id": { "type": "string", "minLength": 1 },
+        "dated_at": { "type": "string", "format": "date" },
+        "summary": { "type": "string", "minLength": 1 }
+      }
+    },
+    "SourceConflict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "claim_in_dispute", "positions"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "claim_in_dispute": { "type": "string", "minLength": 1 },
+        "positions": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/ConflictPosition" }
+        }
+      }
+    },
+    "DigestFlash": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "drawer",
+        "title",
+        "topic_ids",
+        "estimated_minutes",
+        "temporal_maturity",
+        "is_preprint_or_controversy",
+        "document_nature",
+        "verification_state",
+        "limits_box",
+        "paragraphs",
+        "source_ids",
+        "conflict_ids"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "drawer": { "const": "digest_flash" },
+        "title": { "type": "string", "minLength": 1 },
+        "topic_ids": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "estimated_minutes": { "type": "integer", "minimum": 3, "maximum": 5 },
+        "temporal_maturity": { "$ref": "#/$defs/TemporalMaturity" },
+        "is_preprint_or_controversy": { "type": "boolean" },
+        "document_nature": { "$ref": "#/$defs/DocumentNatureBadge" },
+        "verification_state": { "$ref": "#/$defs/VerificationStateBadge" },
+        "limits_box": { "$ref": "#/$defs/LimitsBox" },
+        "paragraphs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/ContentParagraph" }
+        },
+        "source_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "conflict_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "LongDossier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "drawer",
+        "title",
+        "topic_ids",
+        "estimated_minutes",
+        "scope",
+        "temporal_maturity",
+        "is_preprint_or_controversy",
+        "document_nature",
+        "verification_state",
+        "limits_box",
+        "chapters",
+        "source_ids",
+        "conflict_ids"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "drawer": { "const": "dossier_long" },
+        "title": { "type": "string", "minLength": 1 },
+        "topic_ids": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "estimated_minutes": { "type": "integer", "minimum": 10 },
+        "scope": { "type": "string", "minLength": 1 },
+        "temporal_maturity": { "$ref": "#/$defs/TemporalMaturity" },
+        "is_preprint_or_controversy": { "type": "boolean" },
+        "document_nature": { "$ref": "#/$defs/DocumentNatureBadge" },
+        "verification_state": { "$ref": "#/$defs/VerificationStateBadge" },
+        "limits_box": { "$ref": "#/$defs/LimitsBox" },
+        "chapters": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/ContentChapter" }
+        },
+        "source_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "conflict_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "CourseIdentityCard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "dominant_tradition", "acknowledged_blind_spots"],
+      "properties": {
+        "scope": { "type": "string", "minLength": 1 },
+        "dominant_tradition": { "type": "string", "minLength": 1 },
+        "acknowledged_blind_spots": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "ChapterFramingNote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["changed_dimensions", "note"],
+      "properties": {
+        "changed_dimensions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "enum": ["angle", "echelle", "periode"] }
+        },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "Course": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "topic_ids", "identity_card", "lesson_ids"],
+      "not": { "required": ["temporal_maturity"] },
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "topic_ids": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "identity_card": { "$ref": "#/$defs/CourseIdentityCard" },
+        "lesson_ids": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "CourseLesson": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "drawer",
+        "course_id",
+        "sequence_order",
+        "title",
+        "estimated_minutes",
+        "recommended_prerequisite_ids",
+        "chapter_framing_note",
+        "is_preprint_or_controversy",
+        "document_nature",
+        "verification_state",
+        "limits_box",
+        "paragraphs",
+        "source_ids",
+        "conflict_ids"
+      ],
+      "not": { "required": ["temporal_maturity"] },
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "drawer": { "const": "parcours_cours" },
+        "course_id": { "type": "string", "minLength": 1 },
+        "sequence_order": { "type": "integer", "minimum": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "estimated_minutes": { "type": "integer", "minimum": 1 },
+        "recommended_prerequisite_ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "chapter_framing_note": {
+          "oneOf": [{ "$ref": "#/$defs/ChapterFramingNote" }, { "type": "null" }]
+        },
+        "is_preprint_or_controversy": { "type": "boolean" },
+        "document_nature": { "$ref": "#/$defs/DocumentNatureBadge" },
+        "verification_state": { "$ref": "#/$defs/VerificationStateBadge" },
+        "limits_box": { "$ref": "#/$defs/LimitsBox" },
+        "paragraphs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/ContentParagraph" }
+        },
+        "source_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "conflict_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "SystemAnnotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "target_drawer",
+        "target_id",
+        "anchor",
+        "category",
+        "short_justification",
+        "is_isolated_word_exception",
+        "exception_rationale"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "target_drawer": { "$ref": "#/$defs/DrawerKind" },
+        "target_id": { "type": "string", "minLength": 1 },
+        "anchor": { "$ref": "#/$defs/TextAnchor" },
+        "category": { "$ref": "#/$defs/AnnotationCategory" },
+        "short_justification": { "type": "string", "minLength": 1, "maxLength": 280 },
+        "is_isolated_word_exception": { "type": "boolean" },
+        "exception_rationale": { "type": ["string", "null"] },
+        "supporting_source_ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "missing_dimensions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/MissingDimension" }
+        },
+        "rhetorical_pattern": { "type": "string", "minLength": 1 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "category": { "const": "fait_conteste" } } },
+          "then": {
+            "required": ["supporting_source_ids"],
+            "properties": { "supporting_source_ids": { "minItems": 1 } }
+          }
+        },
+        {
+          "if": { "properties": { "category": { "const": "cadre_manquant" } } },
+          "then": {
+            "required": ["missing_dimensions"],
+            "properties": { "missing_dimensions": { "minItems": 1 } }
+          }
+        },
+        {
+          "if": { "properties": { "category": { "const": "cadrage_rhetorique" } } },
+          "then": { "required": ["rhetorical_pattern"] }
+        },
+        {
+          "if": { "properties": { "is_isolated_word_exception": { "const": true } } },
+          "then": { "properties": { "exception_rationale": { "type": "string", "minLength": 1 } } }
+        }
+      ]
+    },
+    "UpdateEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "target_drawer",
+        "target_id",
+        "course_id",
+        "severity",
+        "channel",
+        "marks_item",
+        "summary",
+        "occurred_at",
+        "source_ids"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "target_drawer": { "$ref": "#/$defs/DrawerKind" },
+        "target_id": { "type": "string", "minLength": 1 },
+        "course_id": { "type": ["string", "null"] },
+        "severity": { "type": "string", "enum": ["critique", "mineure", "evolution_cours"] },
+        "channel": { "type": "string", "enum": ["updates_tab", "item_history", "course_card"] },
+        "marks_item": { "type": "boolean" },
+        "summary": { "type": "string", "minLength": 1 },
+        "occurred_at": { "type": "string", "format": "date-time" },
+        "source_ids": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "severity": { "const": "critique" } } },
+          "then": {
+            "properties": {
+              "channel": { "const": "updates_tab" },
+              "marks_item": { "const": true }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "severity": { "const": "mineure" } } },
+          "then": {
+            "properties": {
+              "channel": { "const": "item_history" },
+              "marks_item": { "const": false }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "severity": { "const": "evolution_cours" } } },
+          "then": {
+            "properties": {
+              "channel": { "const": "course_card" },
+              "target_drawer": { "const": "parcours_cours" },
+              "course_id": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      ]
+    },
+    "PersonalHighlight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "target_drawer", "target_id", "anchor", "color", "created_at", "updated_at"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "target_drawer": { "$ref": "#/$defs/DrawerKind" },
+        "target_id": { "type": "string", "minLength": 1 },
+        "anchor": { "$ref": "#/$defs/TextAnchor" },
+        "color": { "type": "string", "enum": ["sable", "sauge", "ardoise", "ambre"] },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "PersonalNote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "target_drawer",
+        "target_id",
+        "highlight_id",
+        "body_markdown",
+        "created_at",
+        "updated_at"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "target_drawer": { "$ref": "#/$defs/DrawerKind" },
+        "target_id": { "type": "string", "minLength": 1 },
+        "highlight_id": { "type": ["string", "null"] },
+        "body_markdown": { "type": "string", "minLength": 1 },
+        "created_at": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "ReadingProgress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chapter_id", "paragraph_id", "local_progress_ratio"],
+      "properties": {
+        "chapter_id": { "type": "string", "minLength": 1 },
+        "paragraph_id": { "type": "string", "minLength": 1 },
+        "local_progress_ratio": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "UserItemState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_drawer",
+        "target_id",
+        "is_saved",
+        "reading_progress",
+        "lesson_status",
+        "light_reminder_dismissed_at"
+      ],
+      "properties": {
+        "target_drawer": { "$ref": "#/$defs/DrawerKind" },
+        "target_id": { "type": "string", "minLength": 1 },
+        "is_saved": { "type": "boolean" },
+        "reading_progress": {
+          "oneOf": [{ "$ref": "#/$defs/ReadingProgress" }, { "type": "null" }]
+        },
+        "lesson_status": {
+          "type": ["string", "null"],
+          "enum": ["non_commence", "en_cours", "termine", "a_revoir", null]
+        },
+        "light_reminder_dismissed_at": { "type": ["string", "null"], "format": "date-time" }
+      }
+    },
+    "UserCourseEnrollment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["course_id", "is_followed", "enrolled_at"],
+      "properties": {
+        "course_id": { "type": "string", "minLength": 1 },
+        "is_followed": { "type": "boolean" },
+        "enrolled_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "FrozenMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["doi_or_id", "title", "source_name", "canonical_url", "accessed_at"],
+      "properties": {
+        "doi_or_id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "source_name": { "type": "string", "minLength": 1 },
+        "canonical_url": { "type": "string", "format": "uri" },
+        "accessed_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "SourceSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source_id",
+        "target_drawer",
+        "target_id",
+        "trigger_reason",
+        "verified_excerpt",
+        "frozen_metadata",
+        "availability_status",
+        "checked_at"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "source_id": { "type": "string", "minLength": 1 },
+        "target_drawer": { "$ref": "#/$defs/DrawerKind" },
+        "target_id": { "type": "string", "minLength": 1 },
+        "trigger_reason": { "type": "string", "enum": ["saved", "annotated", "course_followed"] },
+        "verified_excerpt": { "type": "string", "minLength": 1 },
+        "frozen_metadata": { "$ref": "#/$defs/FrozenMetadata" },
+        "availability_status": {
+          "type": "string",
+          "enum": ["disponible", "indisponible", "acces_restreint", "retracte"]
+        },
+        "checked_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

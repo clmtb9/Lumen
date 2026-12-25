@@ -1,0 +1,594 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-25T15:00:00Z",
+  "topics": [
+    {
+      "id": "topic-ecologie",
+      "slug": "ecologie",
+      "label": "Écologie & Énergie",
+      "parent_id": null,
+      "is_pole": true
+    },
+    {
+      "id": "topic-reseaux",
+      "slug": "reseaux-electriques",
+      "label": "Réseaux électriques",
+      "parent_id": "topic-ecologie",
+      "is_pole": false
+    },
+    {
+      "id": "topic-histoire",
+      "slug": "histoire",
+      "label": "Histoire",
+      "parent_id": null,
+      "is_pole": true
+    },
+    {
+      "id": "topic-methode-hist",
+      "slug": "methode-historique",
+      "label": "Méthode historique",
+      "parent_id": "topic-histoire",
+      "is_pole": false
+    }
+  ],
+  "pole_preferences": [
+    {
+      "pole_id": "topic-ecologie",
+      "show_preprints_and_controversies": true
+    },
+    {
+      "pole_id": "topic-histoire",
+      "show_preprints_and_controversies": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-rte-2026",
+      "doi_or_id": "RTE-BILAN-2026-S1",
+      "title": "Bilan électrique semestriel France — S1 2026",
+      "source_name": "RTE",
+      "document_family": "texte_institutionnel",
+      "document_nature": "source_primaire_institutionnelle",
+      "url": "https://example.org/rte-bilan-2026-s1",
+      "published_at": "2026-09-15",
+      "accessed_at": "2026-12-20T09:30:00Z"
+    },
+    {
+      "id": "src-meta-stockage-2025",
+      "doi_or_id": "10.1000/lumen.2025.042",
+      "title": "Coût complet du stockage stationnaire : méta-analyse européenne",
+      "source_name": "Revue européenne de l'énergie",
+      "document_family": "etude_revue",
+      "document_nature": "synthese_meta_analyse",
+      "url": "https://example.org/meta-stockage-2025",
+      "published_at": "2025-11-10",
+      "accessed_at": "2026-12-21T10:15:00Z"
+    },
+    {
+      "id": "src-note-inst-2026",
+      "doi_or_id": "EN-NOTE-2026-08",
+      "title": "Note technique sur les hypothèses de financement des batteries 4 h",
+      "source_name": "Agence de transition énergétique",
+      "document_family": "texte_institutionnel",
+      "document_nature": "source_primaire_institutionnelle",
+      "url": "https://example.org/note-stockage-2026",
+      "published_at": "2026-04-03",
+      "accessed_at": "2026-12-21T10:20:00Z"
+    },
+    {
+      "id": "src-manuel-hist-2024",
+      "doi_or_id": "ISBN-978-2-0000-0001-0",
+      "title": "Introduction à la critique des sources et aux séries économiques",
+      "source_name": "Presses universitaires",
+      "document_family": "archive_cours",
+      "document_nature": "synthese_meta_analyse",
+      "url": "https://example.org/manuel-critique-sources",
+      "published_at": "2024-03-01",
+      "accessed_at": "2026-12-18T14:00:00Z"
+    }
+  ],
+  "source_conflicts": [
+    {
+      "id": "conf-stockage-2026",
+      "claim_in_dispute": "Coût complet moyen du stockage stationnaire 4 h à l'horizon 2030 en Europe",
+      "positions": [
+        {
+          "position_id": "pos-01",
+          "methodological_rank": 1,
+          "evidence_tier": "synthese_meta_analyse",
+          "source_id": "src-meta-stockage-2025",
+          "dated_at": "2025-11-10",
+          "summary": "Fourchette médiane modérée sous hypothèse d'un taux d'actualisation de 5 % et d'une durée de vie de 15 ans."
+        },
+        {
+          "position_id": "pos-02",
+          "methodological_rank": 2,
+          "evidence_tier": "rapport_institutionnel",
+          "source_id": "src-note-inst-2026",
+          "dated_at": "2026-04-03",
+          "summary": "Estimation plus élevée intégrant un taux d'actualisation de 8 % et les coûts de raccordement réseau locaux."
+        }
+      ]
+    }
+  ],
+  "digest_flashes": [
+    {
+      "id": "df-elec-2026",
+      "drawer": "digest_flash",
+      "title": "Consommation électrique industrielle au S1 2026 : un repli à nuancer",
+      "topic_ids": [
+        "topic-ecologie",
+        "topic-reseaux"
+      ],
+      "estimated_minutes": 4,
+      "temporal_maturity": "en_consolidation",
+      "is_preprint_or_controversy": false,
+      "document_nature": {
+        "nature": "presse_recoupee",
+        "document_family": "presse_recoupee"
+      },
+      "verification_state": {
+        "corroboration_status": "recoupe_multi_sources",
+        "textual_check_status": "effectue",
+        "unchecked_reason": null,
+        "last_verified_at": "2026-12-22T08:00:00Z",
+        "correction_status": "erratum"
+      },
+      "limits_box": {
+        "compact_summary": "Chiffre semestriel encore provisoire et sensible aux effets climatiques comme aux arrêts d'usines.",
+        "items": [
+          {
+            "kind": "limite_methodologique",
+            "summary": "Les données mensuelles de consommation industrielle sont révisées jusqu'à six mois après clôture.",
+            "source_ids": [
+              "src-rte-2026"
+            ]
+          },
+          {
+            "kind": "zone_grise",
+            "summary": "La part imputable à la sobriété énergétique versus la baisse d'activité reste débattue.",
+            "source_ids": []
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "id": "p-df1-01",
+          "text": "Un bilan préliminaire avance que la consommation électrique industrielle en France aurait reculé de 14 % sur les six premiers mois de l'année 2026."
+        },
+        {
+          "id": "p-df1-02",
+          "text": "Le rapport de suivi constate une amélioration notable du rendement dans les sites raccordés aux pompes à chaleur industrielles."
+        },
+        {
+          "id": "p-df1-03",
+          "text": "Les commentateurs parlent déjà d'un tournant historique et irréversible pour l'ensemble du tissu productif européen."
+        }
+      ],
+      "source_ids": [
+        "src-rte-2026"
+      ],
+      "conflict_ids": []
+    }
+  ],
+  "long_dossiers": [
+    {
+      "id": "dl-mix-europe-2026",
+      "drawer": "dossier_long",
+      "title": "Électricité décarbonée et stockage stationnaire en Europe (2010–2030)",
+      "topic_ids": [
+        "topic-ecologie",
+        "topic-reseaux"
+      ],
+      "estimated_minutes": 25,
+      "scope": "Couvre le réseau électrique européen continental et le stockage court terme (≤ 4 h) ; exclut l'hydrogène industriel et les transports.",
+      "temporal_maturity": "stabilise",
+      "is_preprint_or_controversy": false,
+      "document_nature": {
+        "nature": "synthese_meta_analyse",
+        "document_family": "etude_revue"
+      },
+      "verification_state": {
+        "corroboration_status": "recoupe_multi_sources",
+        "textual_check_status": "effectue",
+        "unchecked_reason": null,
+        "last_verified_at": "2026-12-23T11:00:00Z",
+        "correction_status": "aucun"
+      },
+      "limits_box": {
+        "compact_summary": "Les projections 2030 dépendent fortement des taux d'actualisation et des coûts matières retenus.",
+        "items": [
+          {
+            "kind": "contre_argument",
+            "summary": "Certaines agences nationales retiennent des coûts de raccordement supérieurs aux moyennes de la méta-analyse.",
+            "source_ids": [
+              "src-note-inst-2026"
+            ]
+          },
+          {
+            "kind": "limite_methodologique",
+            "summary": "La méta-analyse agrège des études aux périmètres géographiques hétérogènes.",
+            "source_ids": [
+              "src-meta-stockage-2025"
+            ]
+          }
+        ]
+      },
+      "chapters": [
+        {
+          "id": "ch-dl1-01",
+          "order": 1,
+          "title": "Dynamiques 2010–2025",
+          "paragraphs": [
+            {
+              "id": "p-dl1-01",
+              "text": "Entre 2010 et 2025, la part des énergies décarbonées dans le mix électrique européen a progressé sous l'effet combiné du solaire, de l'éolien et de la disponibilité nucléaire."
+            }
+          ]
+        },
+        {
+          "id": "ch-dl1-02",
+          "order": 2,
+          "title": "Économie du stockage 4 h",
+          "paragraphs": [
+            {
+              "id": "p-dl1-02",
+              "text": "L'évaluation du coût complet du stockage stationnaire sur quatre heures reste fortement dépendante du taux d'actualisation et du prix de référence des batteries."
+            }
+          ]
+        }
+      ],
+      "source_ids": [
+        "src-meta-stockage-2025",
+        "src-note-inst-2026"
+      ],
+      "conflict_ids": [
+        "conf-stockage-2026"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "id": "course-methode-hist",
+      "title": "Lire et croiser les sources historiques",
+      "topic_ids": [
+        "topic-histoire",
+        "topic-methode-hist"
+      ],
+      "identity_card": {
+        "scope": "Introduction méthodologique à l'analyse documentaire en histoire moderne et contemporaine.",
+        "dominant_tradition": "Historiographie critique européenne francophone et histoire économique quantitative.",
+        "acknowledged_blind_spots": [
+          "Peu de place accordée aux sources orales non transcrites.",
+          "Centré principalement sur des archives étatiques et fiscales d'Europe de l'Ouest."
+        ]
+      },
+      "lesson_ids": [
+        "lesson-hist-01",
+        "lesson-hist-02"
+      ]
+    }
+  ],
+  "course_lessons": [
+    {
+      "id": "lesson-hist-01",
+      "drawer": "parcours_cours",
+      "course_id": "course-methode-hist",
+      "sequence_order": 1,
+      "title": "Critique interne d'une source primaire",
+      "estimated_minutes": 6,
+      "recommended_prerequisite_ids": [],
+      "chapter_framing_note": null,
+      "is_preprint_or_controversy": false,
+      "document_nature": {
+        "nature": "synthese_meta_analyse",
+        "document_family": "archive_cours"
+      },
+      "verification_state": {
+        "corroboration_status": "recoupe_multi_sources",
+        "textual_check_status": "effectue",
+        "unchecked_reason": null,
+        "last_verified_at": "2026-12-19T10:00:00Z",
+        "correction_status": "aucun"
+      },
+      "limits_box": {
+        "compact_summary": "La critique interne ne suffit jamais sans croisement externe avec d'autres fonds indépendants.",
+        "items": [
+          {
+            "kind": "limite_methodologique",
+            "summary": "Un document cohérent sur le plan lexical peut néanmoins contenir une erreur de recopie ou de datation.",
+            "source_ids": [
+              "src-manuel-hist-2024"
+            ]
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "id": "p-ls1-01",
+          "text": "La critique interne d'une source primaire examine sa date de production, son auteur, son support matériel et la cohérence de son lexique avec la période étudiée."
+        }
+      ],
+      "source_ids": [
+        "src-manuel-hist-2024"
+      ],
+      "conflict_ids": []
+    },
+    {
+      "id": "lesson-hist-02",
+      "drawer": "parcours_cours",
+      "course_id": "course-methode-hist",
+      "sequence_order": 2,
+      "title": "Comparer des séries de prix régionales au XIXe siècle",
+      "estimated_minutes": 8,
+      "recommended_prerequisite_ids": [
+        "lesson-hist-01"
+      ],
+      "chapter_framing_note": {
+        "changed_dimensions": [
+          "echelle",
+          "periode"
+        ],
+        "note": "Passage d'une source unique à des séries quantitatives régionales couvrant le XIXe siècle."
+      },
+      "is_preprint_or_controversy": false,
+      "document_nature": {
+        "nature": "synthese_meta_analyse",
+        "document_family": "archive_cours"
+      },
+      "verification_state": {
+        "corroboration_status": "indexe_non_recoupe",
+        "textual_check_status": "non_effectue",
+        "unchecked_reason": "texte_tronque",
+        "last_verified_at": null,
+        "correction_status": "aucun"
+      },
+      "limits_box": {
+        "compact_summary": "Extrait de leçon encore tronqué ; les conversions monétaires locales doivent être vérifiées manuellement.",
+        "items": [
+          {
+            "kind": "zone_grise",
+            "summary": "Le contrôle textuel automatique n'a pas pu s'exécuter faute de texte intégral importé.",
+            "source_ids": [
+              "src-manuel-hist-2024"
+            ]
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "id": "p-ls2-01",
+          "text": "En histoire économique du XIXe siècle, la comparaison des séries de prix régionales suppose de contrôler les changements de monnaie, de mesure et de fiscalité locale."
+        }
+      ],
+      "source_ids": [
+        "src-manuel-hist-2024"
+      ],
+      "conflict_ids": []
+    }
+  ],
+  "system_annotations": [
+    {
+      "id": "sys-ann-001",
+      "target_drawer": "digest_flash",
+      "target_id": "df-elec-2026",
+      "anchor": {
+        "paragraph_id": "p-df1-01",
+        "exact_quote": "aurait reculé de 14 %",
+        "start_offset": 83,
+        "end_offset": 104
+      },
+      "category": "fait_conteste",
+      "short_justification": "Le bilan semestriel consolidé de RTE indique une variation nettement moindre après correction climatique.",
+      "is_isolated_word_exception": false,
+      "exception_rationale": null,
+      "supporting_source_ids": [
+        "src-rte-2026"
+      ]
+    },
+    {
+      "id": "sys-ann-002",
+      "target_drawer": "digest_flash",
+      "target_id": "df-elec-2026",
+      "anchor": {
+        "paragraph_id": "p-df1-02",
+        "exact_quote": "amélioration notable du rendement",
+        "start_offset": 33,
+        "end_offset": 66
+      },
+      "category": "cadre_manquant",
+      "short_justification": "L'extrait ne précise ni le nombre de sites suivis ni la période exacte de comparaison.",
+      "is_isolated_word_exception": false,
+      "exception_rationale": null,
+      "missing_dimensions": [
+        "echantillon",
+        "periode"
+      ]
+    },
+    {
+      "id": "sys-ann-003",
+      "target_drawer": "digest_flash",
+      "target_id": "df-elec-2026",
+      "anchor": {
+        "paragraph_id": "p-df1-03",
+        "exact_quote": "tournant historique et irréversible",
+        "start_offset": 36,
+        "end_offset": 71
+      },
+      "category": "cadrage_rhetorique",
+      "short_justification": "Formulation superlative et prospective présentant une tendance semestrielle comme acquise (masquée par défaut sur Digest flash).",
+      "is_isolated_word_exception": false,
+      "exception_rationale": null,
+      "rhetorical_pattern": "superlatif_prospectif"
+    }
+  ],
+  "update_events": [
+    {
+      "id": "upd-001",
+      "target_drawer": "digest_flash",
+      "target_id": "df-elec-2026",
+      "course_id": null,
+      "severity": "critique",
+      "channel": "updates_tab",
+      "marks_item": true,
+      "summary": "Correction chiffrée publiée dans le bilan consolidé RTE S1 2026.",
+      "occurred_at": "2026-12-22T08:30:00Z",
+      "source_ids": [
+        "src-rte-2026"
+      ]
+    },
+    {
+      "id": "upd-002",
+      "target_drawer": "dossier_long",
+      "target_id": "dl-mix-europe-2026",
+      "course_id": null,
+      "severity": "mineure",
+      "channel": "item_history",
+      "marks_item": false,
+      "summary": "Précision bibliographique ajoutée sur le DOI de la méta-analyse européenne.",
+      "occurred_at": "2026-12-23T12:00:00Z",
+      "source_ids": [
+        "src-meta-stockage-2025"
+      ]
+    },
+    {
+      "id": "upd-003",
+      "target_drawer": "parcours_cours",
+      "target_id": "lesson-hist-02",
+      "course_id": "course-methode-hist",
+      "severity": "evolution_cours",
+      "channel": "course_card",
+      "marks_item": true,
+      "summary": "Ajout du micro-cartouche d'échelle et de période sur la deuxième leçon du parcours.",
+      "occurred_at": "2026-12-24T09:00:00Z",
+      "source_ids": [
+        "src-manuel-hist-2024"
+      ]
+    }
+  ],
+  "personal_highlights": [
+    {
+      "id": "ph-001",
+      "target_drawer": "dossier_long",
+      "target_id": "dl-mix-europe-2026",
+      "anchor": {
+        "paragraph_id": "p-dl1-02",
+        "exact_quote": "taux d'actualisation",
+        "start_offset": 102,
+        "end_offset": 122
+      },
+      "color": "sable",
+      "created_at": "2026-12-24T17:10:00Z",
+      "updated_at": "2026-12-24T17:10:00Z"
+    }
+  ],
+  "personal_notes": [
+    {
+      "id": "pn-001",
+      "target_drawer": "dossier_long",
+      "target_id": "dl-mix-europe-2026",
+      "highlight_id": "ph-001",
+      "body_markdown": "Comparer l'hypothèse à 5 % de la méta-analyse avec les 8 % de la note institutionnelle.",
+      "created_at": "2026-12-24T17:12:00Z",
+      "updated_at": "2026-12-24T17:12:00Z"
+    }
+  ],
+  "user_item_states": [
+    {
+      "target_drawer": "digest_flash",
+      "target_id": "df-elec-2026",
+      "is_saved": true,
+      "reading_progress": null,
+      "lesson_status": null,
+      "light_reminder_dismissed_at": "2026-12-24T18:00:00Z"
+    },
+    {
+      "target_drawer": "dossier_long",
+      "target_id": "dl-mix-europe-2026",
+      "is_saved": false,
+      "reading_progress": {
+        "chapter_id": "ch-dl1-02",
+        "paragraph_id": "p-dl1-02",
+        "local_progress_ratio": 0.65
+      },
+      "lesson_status": null,
+      "light_reminder_dismissed_at": null
+    },
+    {
+      "target_drawer": "parcours_cours",
+      "target_id": "lesson-hist-01",
+      "is_saved": false,
+      "reading_progress": null,
+      "lesson_status": "termine",
+      "light_reminder_dismissed_at": null
+    },
+    {
+      "target_drawer": "parcours_cours",
+      "target_id": "lesson-hist-02",
+      "is_saved": false,
+      "reading_progress": null,
+      "lesson_status": "a_revoir",
+      "light_reminder_dismissed_at": null
+    }
+  ],
+  "user_course_enrollments": [
+    {
+      "course_id": "course-methode-hist",
+      "is_followed": true,
+      "enrolled_at": "2026-12-18T14:05:00Z"
+    }
+  ],
+  "source_snapshots": [
+    {
+      "id": "snap-001",
+      "source_id": "src-rte-2026",
+      "target_drawer": "digest_flash",
+      "target_id": "df-elec-2026",
+      "trigger_reason": "saved",
+      "verified_excerpt": "La variation consolidée de la consommation électrique industrielle est publiée avec correction climatique.",
+      "frozen_metadata": {
+        "doi_or_id": "RTE-BILAN-2026-S1",
+        "title": "Bilan électrique semestriel France — S1 2026",
+        "source_name": "RTE",
+        "canonical_url": "https://example.org/rte-bilan-2026-s1",
+        "accessed_at": "2026-12-20T09:30:00Z"
+      },
+      "availability_status": "disponible",
+      "checked_at": "2026-12-22T08:00:00Z"
+    },
+    {
+      "id": "snap-002",
+      "source_id": "src-meta-stockage-2025",
+      "target_drawer": "dossier_long",
+      "target_id": "dl-mix-europe-2026",
+      "trigger_reason": "annotated",
+      "verified_excerpt": "La sensibilité au taux d'actualisation explique l'essentiel de l'écart entre scénarios européens.",
+      "frozen_metadata": {
+        "doi_or_id": "10.1000/lumen.2025.042",
+        "title": "Coût complet du stockage stationnaire : méta-analyse européenne",
+        "source_name": "Revue européenne de l'énergie",
+        "canonical_url": "https://example.org/meta-stockage-2025",
+        "accessed_at": "2026-12-21T10:15:00Z"
+      },
+      "availability_status": "disponible",
+      "checked_at": "2026-12-23T11:00:00Z"
+    },
+    {
+      "id": "snap-003",
+      "source_id": "src-manuel-hist-2024",
+      "target_drawer": "parcours_cours",
+      "target_id": "lesson-hist-02",
+      "trigger_reason": "course_followed",
+      "verified_excerpt": "Comparer des séries de prix locales impose une harmonisation préalable des unités monétaires et pondérales.",
+      "frozen_metadata": {
+        "doi_or_id": "ISBN-978-2-0000-0001-0",
+        "title": "Introduction à la critique des sources et aux séries économiques",
+        "source_name": "Presses universitaires",
+        "canonical_url": "https://example.org/manuel-critique-sources",
+        "accessed_at": "2026-12-18T14:00:00Z"
+      },
+      "availability_status": "disponible",
+      "checked_at": "2026-12-19T10:00:00Z"
+    }
+  ]
+}
